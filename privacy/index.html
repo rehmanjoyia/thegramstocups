@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FAF8F5" />
   <title>Privacy Policy | The Grams to Cups</title>
-  <meta name="description" content="Learn how The Grams to Cups handles calculator inputs, contact messages, analytics cookies and service providers, and how to contact us about your information." />
+  <meta name="description" content="Learn how The Grams to Cups handles calculator inputs, contact messages, analytics, Google AdSense advertising cookies, and your privacy choices." />
   <link rel="canonical" href="https://thegramstocups.com/privacy/" />
 
   <!-- Google tag (gtag.js) -->
@@ -24,7 +24,7 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fraunces-latin-wght-normal-ukD16Tqj.woff2">
 
-  <!-- Google Fonts: Fraunces, Playfair Display & Plus Jakarta Sans -->
+  <!-- DNS Prefetch for Analytics -->
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://www.google-analytics.com">
   <link rel="stylesheet" href="/src/styles/main.css" />
@@ -39,7 +39,15 @@
       "@id": "https://thegramstocups.com/privacy/#webpage",
       "url": "https://thegramstocups.com/privacy/",
       "name": "Privacy Policy | The Grams to Cups",
-      "description": "Learn how The Grams to Cups handles calculator inputs, contact messages, analytics cookies and service providers, and how to contact us about your information."
+      "description": "Learn how The Grams to Cups handles calculator inputs, contact messages, analytics, Google AdSense advertising cookies, and your privacy choices.",
+      "dateModified": "2026-12-10",
+      "isPartOf": {
+        "@id": "https://thegramstocups.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thegramstocups.com/#organization"
+      },
+      "inLanguage": "en"
     },
     {
       "@type": "BreadcrumbList",
@@ -67,14 +75,14 @@
   <meta property="og:site_name" content="The Grams to Cups" />
   <meta property="og:url" content="https://thegramstocups.com/privacy/" />
   <meta property="og:title" content="Privacy Policy | The Grams to Cups" />
-  <meta property="og:description" content="Learn how The Grams to Cups handles calculator inputs, contact messages, analytics cookies and service providers, and how to contact us about your information." />
+  <meta property="og:description" content="Learn how The Grams to Cups handles calculator inputs, contact messages, analytics, Google AdSense advertising cookies, and your privacy choices." />
   <meta property="og:image" content="https://thegramstocups.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Privacy Policy | The Grams to Cups" />
-  <meta name="twitter:description" content="Learn how The Grams to Cups handles calculator inputs, contact messages, analytics cookies and service providers, and how to contact us about your information." />
+  <meta name="twitter:description" content="Learn how The Grams to Cups handles calculator inputs, contact messages, analytics, Google AdSense advertising cookies, and your privacy choices." />
   <meta name="twitter:image" content="https://thegramstocups.com/og-image.png" />
 </head>
 <body>
@@ -121,6 +129,7 @@
               <li><a href="/grams-to-cups/honey/" class="dropdown-link" role="menuitem">Honey</a></li>
             </ul>
           </li>
+          <li class="nav-item"><a href="/guides/" class="nav-link">Guides</a></li>
           <li class="nav-item"><a href="/cup-sizes/" class="nav-link">Cup Sizes</a></li>
           <li class="nav-item"><a href="/grams-per-cup/" class="nav-link">Density Chart</a></li>
           <li class="nav-item"><a href="/methodology/" class="nav-link">Methodology</a></li>
@@ -179,6 +188,7 @@
         <div class="mobile-nav-group">
           <div class="mobile-nav-group-title">Guides &amp; Standards</div>
           <ul class="mobile-nav-list">
+            <li><a href="/guides/" class="mobile-nav-link">All Baking Guides</a></li>
             <li><a href="/cup-sizes/" class="mobile-nav-link">Cup Sizes</a></li>
             <li><a href="/grams-per-cup/" class="mobile-nav-link">Density Chart</a></li>
             <li><a href="/methodology/" class="mobile-nav-link">Methodology</a></li>
@@ -203,7 +213,7 @@
   <main id="main-content" class="container">
     <section class="hero-section">
       <h1 class="hero-title">Privacy Policy</h1>
-      <p class="hero-subhead">Last updated: 29 September 2026</p>
+      <p class="hero-subhead">Last updated: 10 December 2026</p>
     </section>
 
     <section class="content-section">
@@ -239,13 +249,13 @@
           Our form also processes IP addresses and request timing in temporary server memory to limit excessive submissions. A hidden form field helps detect automated spam. These checks are separate from Analytics.
         </p>
 
-        <!-- Hosting and external fonts -->
-        <h2 class="section-title">Hosting and external fonts</h2>
+        <!-- Hosting and self-hosted fonts -->
+        <h2 class="section-title">Hosting and self-hosted fonts</h2>
         <p>
           Vercel hosts the website and its contact endpoint. Delivering pages and protecting the service involves processing technical request information, such as IP addresses, requested URLs, timestamps and browser information.
         </p>
         <p>
-          The website loads fonts from Google Fonts. Your browser connects to Google to request the font resources, which exposes technical information such as your IP address and request headers to that service.
+          The website self-hosts its web fonts (<code>Fraunces</code>, <code>Playfair Display</code>, and <code>Plus Jakarta Sans</code>) directly from this domain. Your browser does not connect to Google Fonts servers to download typography assets.
         </p>
 
         <!-- Google Analytics -->
@@ -294,18 +304,42 @@
           You can manage or delete cookies through your browser settings. Cookie blocking alone does not necessarily prevent every Analytics request. Google also provides an <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Analytics Opt-out Browser Add-on</a> for supported browsers.
         </p>
         <p>
-          These controls do not remove information already collected, and the add-on does not stop technical processing by our hosting, email or font services.
+          These controls do not remove information already collected, and the add-on does not stop technical processing by our hosting or email services.
         </p>
 
-        <!-- Search Console and advertising -->
-        <h2 class="section-title">Search Console and advertising</h2>
+        <!-- Advertising, Google AdSense and Search Console -->
+        <h2 class="section-title">Advertising, Google AdSense and Search Console</h2>
         <p>
-          We use Google Search Console to review how the website appears and performs in Google Search. Search Console reporting is separate from the on-site Analytics collection described above.
-        </p>
-        <p>
-          Google AdSense is not currently enabled on this website. If advertising services are introduced, we will update this policy and the relevant privacy controls to reflect the actual setup.
+          The Grams to Cups (<code>thegramstocups.com</code>) participates in and applies for display advertising through <strong>Google AdSense</strong> (publisher ID <code>pub-9141297609007629</code>, declared in our root <a href="/ads.txt">/ads.txt</a> file).
         </p>
 
+        <h3>Google AdSense and third-party advertising cookies</h3>
+        <p>
+          When Google AdSense serves ads on this website, third-party vendors, including Google, use cookies or similar browser identifiers to serve ads based on a visitor's prior visits to this website or other websites on the internet.
+        </p>
+        <p>
+          Google's use of advertising cookies enables it and its partners to serve ads to visitors based on their visits to <code>thegramstocups.com</code> and/or other sites across the web. Even where personalized advertising is turned off, non-personalized or contextual ads may still use cookies or local storage for frequency capping, aggregated ad reporting, and fraud prevention where permitted by law.
+        </p>
+
+        <h3>Managing advertising preferences and opt-outs</h3>
+        <p>
+          You can review and adjust how Google personalizes ads, or opt out of personalized advertising, using the following controls:
+        </p>
+        <ul>
+          <li><strong>Google Ads Settings / My Ad Center:</strong> Visit <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">adssettings.google.com</a> to manage or disable personalized advertising from Google.</li>
+          <li><strong>Google Advertising &amp; Partner Policies:</strong> Read <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google's advertising technologies overview</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from sites or apps that use its services</a>.</li>
+          <li><strong>Industry Opt-Out Tools:</strong> Opt out of some third-party vendors' uses of cookies for personalized advertising via <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a> (US/global DAA) or <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer">youronlinechoices.eu</a> (EEA/UK).</li>
+        </ul>
+
+        <h3>Consent controls (EEA, UK, and Switzerland)</h3>
+        <p>
+          For visitors in the European Economic Area (EEA), the United Kingdom, and Switzerland, Google's certified Consent Management Platform (CMP) and Consent Mode messaging are used to request, record, and respect visitor consent preferences before personalized advertising cookies are set when ads are active.
+        </p>
+
+        <h3>Google Search Console</h3>
+        <p>
+          We use Google Search Console to review how the website appears and performs in Google Search. Search Console reporting is aggregated and separate from on-site Analytics and advertising cookies.
+        </p>
         <!-- How long information is kept -->
         <h2 class="section-title">How long information is kept</h2>
         <p>
@@ -321,7 +355,7 @@
         <!-- Service providers and processing locations -->
         <h2 class="section-title">Service providers and processing locations</h2>
         <p>
-          Vercel, Hostinger and Google receive the information needed for their respective hosting, email, font or Analytics services described above. Their infrastructure may process information outside your country. This policy does not promise that all information stays in one country.
+          Vercel, Hostinger and Google receive the information needed for their respective hosting, email, analytics, or advertising services described above. Their infrastructure may process information outside your country. This policy does not promise that all information stays in one country.
         </p>
         <p>
           Information may also need to be disclosed where required by law or to address misuse of the service. A link from this website to another website is subject to that website's own privacy practices.
@@ -379,6 +413,7 @@
         <div>
           <h3 class="footer-title">Reference Tools</h3>
           <ul class="footer-links">
+            <li><a href="/guides/">Baking &amp; Measurement Guides</a></li>
             <li><a href="/cups-to-grams/">Cups to Grams Converter</a></li>
             <li><a href="/50-grams-to-cups/">50 Grams to Cups Matrix</a></li>
             <li><a href="/100-grams-to-cups/">100 Grams to Cups Matrix</a></li>

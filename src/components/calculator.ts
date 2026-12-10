@@ -1,6 +1,21 @@
-import { INGREDIENTS, getIngredientById } from '../data/ingredients';
-import { CUP_STANDARDS, DEFAULT_CUP_STANDARD } from '../data/cupStandards';
-import { convertGramsToCups, convertCupsToGrams, formatCupDecimal, formatGramDecimal } from '../utils/converter';
+import {
+  INGREDIENTS,
+  INGREDIENT_CATEGORY_LABELS,
+  type Ingredient,
+  type IngredientCategory,
+  getIngredientById,
+  searchIngredients
+} from '../data/ingredients.ts';
+import { CUP_STANDARDS, DEFAULT_CUP_STANDARD } from '../data/cupStandards.ts';
+import {
+  type RecipeBatchItem,
+  compareAcrossCupStandards,
+  convertCupsToGrams,
+  convertGramsToCups,
+  formatCupDecimal,
+  formatGramDecimal,
+  scaleRecipeItem
+} from '../utils/converter.ts';
 
 export interface CalculatorState {
   direction: 'gramsToCups' | 'cupsToGrams';
@@ -10,6 +25,89 @@ export interface CalculatorState {
   ingredientId: string;
   cupStandardId: string;
   showAlternate: boolean;
+  searchQuery: string;
+}
+
+const CORE_STAPLE_IDS = new Set([
+  'flour',
+  'sugar',
+  'butter',
+  'brown-sugar',
+  'powdered-sugar',
+  'oats',
+  'rice',
+  'honey',
+  'oil',
+  'milk'
+]);
+
+const CATEGORY_ORDER: IngredientCategory[] = [
+  'flour',
+  'sugar',
+  'sweetener',
+  'butter',
+  'oil',
+  'dairy',
+  'liquid',
+  'grain',
+  'baking',
+  'nuts',
+  'produce'
+];
+
+const SHORT_CUP_LABELS: Record<string, { title: string; volume: string }> = {
+  us_customary: { title: 'US Customary', volume: '236.6 mL' },
+  us_legal: { title: 'US Legal', volume: '240 mL' },
+  metric: { title: 'Metric', volume: '250 mL' },
+  rice_cooker: { title: 'Rice Cooker', volume: '180 mL' }
+};
+
+const RECIPE_SCALES = [0.5, 1, 1.5, 2, 3];
+const MAX_RECIPE_ITEMS = 25;
+
+function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function buildIngredientOptionsHTML(
+  filtered: Ingredient[],
+  selectedId: string,
+  hasSearchQuery: boolean
+): string {
+  if (filtered.length === 0) {
+    return '<option value="" disabled selected>No matching ingredients — clear search to see all</option>';
+  }
+
+  const renderOption = (ing: Ingredient): string =>
+    `<option value="${ing.id}" ${ing.id === selectedId ? 'selected' : ''}>${escapeHtml(ing.name)} (${escapeHtml(ing.state)})</option>`;
+
+  if (hasSearchQuery) {
+    return filtered.map(renderOption).join('');
+  }
+
+  const popular = filtered.filter((ing) => CORE_STAPLE_IDS.has(ing.id));
+  const remaining = filtered.filter((ing) => !CORE_STAPLE_IDS.has(ing.id));
+
+  const groups: string[] = [];
+  if (popular.length > 0) {
+    groups.push(`<optgroup label="Popular Baking Staples">${popular.map(renderOption).join('')}</optgroup>`);
+  }
+
+  for (const cat of CATEGORY_ORDER) {
+    const items = remaining.filter((ing) => ing.category === cat);
+    if (items.length > 0) {
+      groups.push(
+        `<optgroup label="${escapeHtml(INGREDIENT_CATEGORY_LABELS[cat])}">${items.map(renderOption).join('')}</optgroup>`
+      );
+    }
+  }
+
+  return groups.join('');
 }
 
 function parseInputValue(raw: string): { val: number | null; fraction?: string; display?: string } {
@@ -34,11 +132,7 @@ function parseInputValue(raw: string): { val: number | null; fraction?: string; 
   }
 
   const num = parseFloat(trimmed);
-  // Return null (not NaN) for unparseable strings so the invalid-input
-  // branch in generateResultsHTML catches it via value === null path and
-  // the NaN guard below it covers only numeric NaN from valid parsing paths.
   if (isNaN(num)) return { val: null };
-  // Upper bound: prevent runaway computation on absurd inputs.
   if (!isFinite(num) || num > 100_000) return { val: null };
   return { val: num, display: trimmed };
 }
@@ -46,6 +140,11 @@ function parseInputValue(raw: string): { val: number | null; fraction?: string; 
 export class CalculatorComponent {
   private container: HTMLElement;
   private state: CalculatorState;
+  private recipeItems: RecipeBatchItem[] = [];
+  private recipeScale = 1;
+  private recipeCounter = 0;
+  private copyStatusText = '';
+  private copyFeedbackTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(containerId: string, initialState?: Partial<CalculatorState>) {
     const el = document.getElementById(containerId);
@@ -65,22 +164,77 @@ export class CalculatorComponent {
       ingredientId: 'flour',
       cupStandardId: 'us_customary',
       showAlternate: false,
+      searchQuery: '',
       ...initialState
     };
 
-    this.render(); // render() calls attachEventListeners() internally
+    this.render();
   }
 
   public setState(newState: Partial<CalculatorState>) {
     this.state = { ...this.state, ...newState };
     this.render();
-    // Note: render() calls attachEventListeners() internally.
-    // Do NOT call attachEventListeners() here as well — that would
-    // double-bind every listener category on each external setState call.
   }
 
   public getState(): CalculatorState {
     return { ...this.state };
+  }
+
+  private generateCupCompareHTML(ingredient: Ingredient, val: number): string {
+    if (val <= 0) return '';
+    const comparisons = compareAcrossCupStandards(val, this.state.direction, ingredient);
+
+    return `
+      <div class="cup-compare-section" aria-label="Compare across cup standards">
+        <div class="cup-compare-title">Compare cup sizes (click to switch)</div>
+        <div class="cup-compare-grid">
+          ${comparisons
+            .map((c) => {
+              const isActive = c.standard.id === this.state.cupStandardId;
+              const meta = SHORT_CUP_LABELS[c.standard.id] || {
+                title: c.standard.name,
+                volume: `${c.standard.volumeMl} mL`
+              };
+              return `
+                <button
+                  type="button"
+                  class="cup-compare-tile ${isActive ? 'active' : ''}"
+                  data-cup-id="${c.standard.id}"
+                  aria-pressed="${isActive}"
+                >
+                  <span class="cup-compare-name">${escapeHtml(meta.title)}</span>
+                  <span class="cup-compare-vol">${escapeHtml(meta.volume)}</span>
+                  <span class="cup-compare-val">${escapeHtml(c.formattedValue)} ${escapeHtml(c.unitLabel)}</span>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  private generateResultsActionHTML(val: number): string {
+    if (val <= 0) return '';
+    const isFull = this.recipeItems.length >= MAX_RECIPE_ITEMS;
+    const savedPill =
+      this.recipeItems.length > 0
+        ? `<span class="recipe-saved-pill">${this.recipeItems.length} in recipe list</span>`
+        : '';
+
+    return `
+      <div class="results-action-row">
+        <button
+          type="button"
+          class="btn-add-recipe"
+          id="btn-add-recipe"
+          ${isFull ? 'disabled aria-disabled="true"' : ''}
+        >
+          ${isFull ? `Recipe list full (${MAX_RECIPE_ITEMS} max)` : '+ Add to recipe list'}
+        </button>
+        ${savedPill}
+      </div>
+    `;
   }
 
   private generateResultsHTML(): string {
@@ -88,7 +242,6 @@ export class CalculatorComponent {
     const cupStandard = CUP_STANDARDS[this.state.cupStandardId] || DEFAULT_CUP_STANDARD;
     const isGramsToCups = this.state.direction === 'gramsToCups';
 
-    // Blank / empty input state: clear answer and prompt for an amount
     if (this.state.value === null) {
       return `
         <div class="results-primary">
@@ -100,7 +253,6 @@ export class CalculatorComponent {
       `;
     }
 
-    // Negative or invalid input
     if (isNaN(this.state.value) || this.state.value < 0) {
       return `
         <div class="results-primary">
@@ -116,13 +268,16 @@ export class CalculatorComponent {
       ? 'US customary spoons'
       : '15mL tbsp · 5mL tsp';
 
+    const cupCompareHTML = this.generateCupCompareHTML(ingredient, this.state.value);
+    const actionRowHTML = this.generateResultsActionHTML(this.state.value);
+
     if (isGramsToCups) {
       const result = convertGramsToCups(this.state.value, ingredient, cupStandard);
       const effectiveDensity = Math.round(ingredient.gramsPerReferenceCup * (cupStandard.volumeMl / ingredient.referenceCupMl) * 10) / 10;
       const gtcDensityNote = cupStandard.id !== 'us_customary'
         ? ` (${effectiveDensity}g per ${cupStandard.shortName})`
         : ` (${result.sourceAttribution.gramsPerCupReference}g / cup)`;
-      
+
       const gtcSourceLink = ingredient.primarySource.url
         ? `<a href="${ingredient.primarySource.url}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-underline-offset:2px;text-decoration:underline;">${result.sourceAttribution.sourceName}</a>`
         : result.sourceAttribution.sourceName;
@@ -167,12 +322,14 @@ export class CalculatorComponent {
           <span class="result-number">${result.decimalCupsFormatted}</span>
           <span class="result-unit">${cupUnitLabel}</span>
         </div>
-        
+
         <div class="practical-badge">
           <span>Approximately <strong>${result.practicalMeasure}</strong> <span class="spoon-standard-helper">(${spoonHelper})</span></span>
         </div>
 
         ${butterBadge}
+        ${cupCompareHTML}
+        ${actionRowHTML}
 
         <div class="provenance-card">
           <div class="provenance-line">
@@ -188,7 +345,6 @@ export class CalculatorComponent {
         </div>
       `;
     } else {
-      // Cups to Grams
       const rawGrams = convertCupsToGrams(this.state.value, ingredient, cupStandard);
       const gramsFormatted = formatGramDecimal(rawGrams);
       const effectiveDensity = Math.round(ingredient.gramsPerReferenceCup * (cupStandard.volumeMl / ingredient.referenceCupMl) * 10) / 10;
@@ -208,10 +364,13 @@ export class CalculatorComponent {
           <span class="result-number">${gramsFormatted}</span>
           <span class="result-unit">Grams (g)</span>
         </div>
-        
+
         <div class="practical-badge">
-          <span>Calculation: <strong>${cupDisplay}</strong> of ${ingredient.name}</span>
+          <span>Calculation: <strong>${escapeHtml(cupDisplay)}</strong> of ${escapeHtml(ingredient.name)}</span>
         </div>
+
+        ${cupCompareHTML}
+        ${actionRowHTML}
 
         <div class="provenance-card">
           <div class="provenance-line">
@@ -227,11 +386,105 @@ export class CalculatorComponent {
     }
   }
 
+  private getScaledRecipeRows() {
+    const cupStandard = CUP_STANDARDS[this.state.cupStandardId] || DEFAULT_CUP_STANDARD;
+    return this.recipeItems
+      .map((item) => {
+        const ing = getIngredientById(item.ingredientId);
+        if (!ing) return null;
+        return scaleRecipeItem(item, ing, this.recipeScale, cupStandard);
+      })
+      .filter((r): r is NonNullable<typeof r> => r !== null);
+  }
+
+  private generateRecipePanelHTML(): string {
+    if (this.recipeItems.length === 0) return '';
+    const cupStandard = CUP_STANDARDS[this.state.cupStandardId] || DEFAULT_CUP_STANDARD;
+    const rows = this.getScaledRecipeRows();
+
+    return `
+      <div class="recipe-batch-card">
+        <div class="recipe-batch-header">
+          <div>
+            <div class="recipe-batch-title">Recipe Batch Converter</div>
+            <div class="recipe-batch-sub">Active cup size: <strong>${escapeHtml(cupStandard.shortName)}</strong></div>
+          </div>
+          <div class="recipe-scale-group" role="group" aria-label="Scale recipe batch">
+            <span class="recipe-scale-label">Scale:</span>
+            ${RECIPE_SCALES.map(
+              (s) => `
+                <button
+                  type="button"
+                  class="recipe-scale-btn ${this.recipeScale === s ? 'active' : ''}"
+                  data-scale="${s}"
+                  aria-pressed="${this.recipeScale === s}"
+                >${s}&times;</button>
+              `
+            ).join('')}
+          </div>
+        </div>
+
+        <div class="table-wrapper recipe-table-wrap">
+          <table class="data-table recipe-batch-table">
+            <caption class="sr-only">Converted recipe ingredients list</caption>
+            <thead>
+              <tr>
+                <th scope="col">Ingredient</th>
+                <th scope="col" class="text-right">Grams</th>
+                <th scope="col" class="text-right">Cups</th>
+                <th scope="col">Kitchen Measure</th>
+                <th scope="col"><span class="sr-only">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows
+                .map(
+                  (row) => `
+                  <tr>
+                    <td>
+                      <strong>${escapeHtml(row.ingredient.name)}</strong>
+                      <div class="recipe-row-state">${escapeHtml(row.ingredient.state)}</div>
+                    </td>
+                    <td class="text-right">${escapeHtml(row.gramsFormatted)}</td>
+                    <td class="text-right">${escapeHtml(row.cupsFormatted)}</td>
+                    <td>${escapeHtml(row.practicalMeasure)}</td>
+                    <td class="text-right">
+                      <button
+                        type="button"
+                        class="btn-remove-recipe-item"
+                        data-uid="${row.uid}"
+                        aria-label="Remove ${escapeHtml(row.ingredient.name)}"
+                        title="Remove"
+                      >&times;</button>
+                    </td>
+                  </tr>
+                `
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="recipe-batch-footer">
+          <button type="button" class="btn-copy-recipe" id="btn-copy-recipe">
+            ${this.copyStatusText || 'Copy recipe list'}
+          </button>
+          <button type="button" class="btn-clear-recipe" id="btn-clear-recipe">Clear list</button>
+        </div>
+      </div>
+    `;
+  }
+
   private render(focusTargetId?: string) {
     const isGramsToCups = this.state.direction === 'gramsToCups';
     const inputLabel = isGramsToCups ? 'Weight in grams' : 'Volume in cups';
     const inputPlaceholder = isGramsToCups ? 'e.g. 100' : 'e.g. 1';
     const displayVal = this.state.displayValue ?? (this.state.value === null ? '' : String(this.state.value));
+    const trimmedSearch = this.state.searchQuery.trim();
+    const filteredIngredients = searchIngredients(trimmedSearch);
+    const matchBadgeText = trimmedSearch
+      ? `${filteredIngredients.length} ${filteredIngredients.length === 1 ? 'match' : 'matches'}`
+      : `${INGREDIENTS.length} items`;
 
     const fractionShortcutsHTML = !isGramsToCups ? `
       <div class="fraction-shortcuts" role="group" aria-label="Cup fraction shortcuts">
@@ -274,7 +527,7 @@ export class CalculatorComponent {
                 type="text" 
                 id="calc-value-input" 
                 class="form-input" 
-                value="${displayVal}" 
+                value="${escapeHtml(displayVal)}" 
                 placeholder="${inputPlaceholder}" 
                 inputmode="decimal"
                 autocomplete="off"
@@ -284,13 +537,23 @@ export class CalculatorComponent {
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="calc-ingredient-select">Ingredient</label>
+            <div class="ingredient-label-row">
+              <label class="form-label" for="calc-ingredient-select">Ingredient</label>
+              <span class="ingredient-count-badge" id="ingredient-match-count">${matchBadgeText}</span>
+            </div>
+            <div class="ingredient-search-wrap">
+              <input
+                type="search"
+                id="calc-ingredient-search"
+                class="form-input ingredient-search-input"
+                value="${escapeHtml(this.state.searchQuery)}"
+                placeholder="Search ${INGREDIENTS.length} ingredients (e.g. cocoa, yogurt, caster)..."
+                aria-label="Filter ingredients by name or alias"
+                autocomplete="off"
+              />
+            </div>
             <select id="calc-ingredient-select" class="form-select">
-              ${INGREDIENTS.map(ing => `
-                <option value="${ing.id}" ${ing.id === this.state.ingredientId ? 'selected' : ''}>
-                  ${ing.name} (${ing.state})
-                </option>
-              `).join('')}
+              ${buildIngredientOptionsHTML(filteredIngredients, this.state.ingredientId, Boolean(trimmedSearch))}
             </select>
           </div>
         </div>
@@ -298,14 +561,14 @@ export class CalculatorComponent {
         <div class="results-box" id="results-box" aria-live="polite" aria-atomic="true">
           ${this.generateResultsHTML()}
         </div>
+
+        <div id="recipe-batch-panel" class="recipe-batch-panel" aria-live="polite">
+          ${this.generateRecipePanelHTML()}
+        </div>
       </form>
     `;
 
     this.container.innerHTML = html;
-
-    // Always re-attach listeners after every innerHTML replacement.
-    // render() is the single authoritative call site — no caller needs to
-    // remember to call attachEventListeners() separately.
     this.attachEventListeners();
 
     if (focusTargetId) {
@@ -326,7 +589,6 @@ export class CalculatorComponent {
         this.state.displayValue = raw;
         this.state.selectedFraction = parsed.fraction || null;
 
-        // Update active fraction button highlight
         const fractionBtns = this.container.querySelectorAll('.fraction-btn');
         fractionBtns.forEach(btn => {
           const btnFraction = (btn as HTMLElement).dataset.fraction;
@@ -341,11 +603,43 @@ export class CalculatorComponent {
       });
     }
 
+    const ingSearch = this.container.querySelector('#calc-ingredient-search') as HTMLInputElement;
     const ingSelect = this.container.querySelector('#calc-ingredient-select') as HTMLSelectElement;
+    const matchCountEl = this.container.querySelector('#ingredient-match-count') as HTMLElement;
+
+    if (ingSearch && ingSelect) {
+      ingSearch.addEventListener('input', (e) => {
+        const query = (e.target as HTMLInputElement).value;
+        this.state.searchQuery = query;
+        const trimmed = query.trim();
+        const filtered = searchIngredients(trimmed);
+
+        if (filtered.length > 0 && !filtered.some((ing) => ing.id === this.state.ingredientId)) {
+          this.state.ingredientId = filtered[0].id;
+          this.state.showAlternate = false;
+          this.updateResultsOnly();
+        }
+
+        ingSelect.innerHTML = buildIngredientOptionsHTML(
+          filtered,
+          this.state.ingredientId,
+          Boolean(trimmed)
+        );
+
+        if (matchCountEl) {
+          matchCountEl.textContent = trimmed
+            ? `${filtered.length} ${filtered.length === 1 ? 'match' : 'matches'}`
+            : `${INGREDIENTS.length} items`;
+        }
+      });
+    }
+
     if (ingSelect) {
       ingSelect.addEventListener('change', (e) => {
-        this.state.ingredientId = (e.target as HTMLSelectElement).value;
-        // Keep focus on the ingredient dropdown: update results without replacing DOM elements
+        const nextId = (e.target as HTMLSelectElement).value;
+        if (!nextId) return;
+        this.state.ingredientId = nextId;
+        this.state.showAlternate = false;
         this.updateResultsOnly();
       });
     }
@@ -354,8 +648,8 @@ export class CalculatorComponent {
     if (csSelect) {
       csSelect.addEventListener('change', (e) => {
         this.state.cupStandardId = (e.target as HTMLSelectElement).value;
-        // Keep focus on the cup standard dropdown: update results without replacing DOM elements
         this.updateResultsOnly();
+        this.updateRecipePanelOnly();
       });
     }
 
@@ -367,7 +661,7 @@ export class CalculatorComponent {
           this.state.value = 100;
           this.state.displayValue = '100';
           this.state.selectedFraction = null;
-          this.render('btn-dir-gtc'); // render() calls attachEventListeners() internally
+          this.render('btn-dir-gtc');
         }
       });
     }
@@ -380,12 +674,11 @@ export class CalculatorComponent {
           this.state.value = 1;
           this.state.displayValue = '1';
           this.state.selectedFraction = '1';
-          this.render('btn-dir-ctg'); // render() calls attachEventListeners() internally
+          this.render('btn-dir-ctg');
         }
       });
     }
 
-    // Fraction buttons click listeners
     const fractionBtns = this.container.querySelectorAll('.fraction-btn');
     fractionBtns.forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -409,11 +702,121 @@ export class CalculatorComponent {
       });
     });
 
-    const altBtn = this.container.querySelector('#alt-toggle-btn');
+    this.attachResultsListeners();
+    this.attachRecipePanelListeners();
+  }
+
+  private attachResultsListeners() {
+    const resultsBox = this.container.querySelector('#results-box');
+    if (!resultsBox) return;
+
+    const altBtn = resultsBox.querySelector('#alt-toggle-btn');
     if (altBtn) {
       altBtn.addEventListener('click', () => {
         this.state.showAlternate = !this.state.showAlternate;
         this.updateResultsOnly();
+      });
+    }
+
+    const compareTiles = resultsBox.querySelectorAll('.cup-compare-tile');
+    compareTiles.forEach((tile) => {
+      tile.addEventListener('click', () => {
+        const cupId = (tile as HTMLElement).dataset.cupId;
+        if (!cupId || !CUP_STANDARDS[cupId]) return;
+        this.state.cupStandardId = cupId;
+        const csSelect = this.container.querySelector('#calc-cup-standard') as HTMLSelectElement | null;
+        if (csSelect) csSelect.value = cupId;
+        this.updateResultsOnly();
+        this.updateRecipePanelOnly();
+      });
+    });
+
+    const addBtn = resultsBox.querySelector('#btn-add-recipe');
+    if (addBtn) {
+      addBtn.addEventListener('click', () => {
+        if (this.state.value === null || isNaN(this.state.value) || this.state.value <= 0) return;
+        if (this.recipeItems.length >= MAX_RECIPE_ITEMS) return;
+        this.recipeCounter += 1;
+        this.recipeItems.push({
+          uid: `item-${this.recipeCounter}`,
+          ingredientId: this.state.ingredientId,
+          direction: this.state.direction,
+          baseValue: this.state.value
+        });
+        this.copyStatusText = '';
+        this.updateResultsOnly();
+        this.updateRecipePanelOnly();
+      });
+    }
+  }
+
+  private attachRecipePanelListeners() {
+    const panel = this.container.querySelector('#recipe-batch-panel');
+    if (!panel) return;
+
+    panel.querySelectorAll('.recipe-scale-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const s = parseFloat((btn as HTMLElement).dataset.scale || '1');
+        if (!isNaN(s) && s > 0) {
+          this.recipeScale = s;
+          this.copyStatusText = '';
+          this.updateRecipePanelOnly();
+        }
+      });
+    });
+
+    panel.querySelectorAll('.btn-remove-recipe-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const uid = (btn as HTMLElement).dataset.uid;
+        this.recipeItems = this.recipeItems.filter((item) => item.uid !== uid);
+        this.copyStatusText = '';
+        this.updateResultsOnly();
+        this.updateRecipePanelOnly();
+      });
+    });
+
+    const clearBtn = panel.querySelector('#btn-clear-recipe');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        this.recipeItems = [];
+        this.recipeScale = 1;
+        this.copyStatusText = '';
+        this.updateResultsOnly();
+        this.updateRecipePanelOnly();
+      });
+    }
+
+    const copyBtn = panel.querySelector('#btn-copy-recipe');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const cupStandard = CUP_STANDARDS[this.state.cupStandardId] || DEFAULT_CUP_STANDARD;
+        const rows = this.getScaledRecipeRows();
+        if (!rows.length) return;
+
+        const lines = [
+          `The Grams to Cups — Recipe List (${this.recipeScale}x, ${cupStandard.shortName})`,
+          ...rows.map((r) => `- ${r.ingredient.name}: ${r.gramsFormatted} = ${r.cupsFormatted} (${r.practicalMeasure})`)
+        ];
+        const text = lines.join('\n');
+
+        const markCopied = (msg: string) => {
+          this.copyStatusText = msg;
+          this.updateRecipePanelOnly();
+          if (this.copyFeedbackTimer) clearTimeout(this.copyFeedbackTimer);
+          this.copyFeedbackTimer = setTimeout(() => {
+            this.copyStatusText = '';
+            this.updateRecipePanelOnly();
+          }, 2200);
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard
+            .writeText(text)
+            .then(() => markCopied('Copied!'))
+            .catch(() => markCopied('Copy unavailable'));
+        } else {
+          markCopied('Copy unavailable');
+        }
       });
     }
   }
@@ -423,13 +826,14 @@ export class CalculatorComponent {
     if (!resultsBox) return;
 
     resultsBox.innerHTML = this.generateResultsHTML();
+    this.attachResultsListeners();
+  }
 
-    const altBtn = resultsBox.querySelector('#alt-toggle-btn');
-    if (altBtn) {
-      altBtn.addEventListener('click', () => {
-        this.state.showAlternate = !this.state.showAlternate;
-        this.updateResultsOnly();
-      });
-    }
+  private updateRecipePanelOnly() {
+    const panel = this.container.querySelector('#recipe-batch-panel');
+    if (!panel) return;
+
+    panel.innerHTML = this.generateRecipePanelHTML();
+    this.attachRecipePanelListeners();
   }
 }

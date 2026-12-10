@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="uba-title uba-desc">
+  <title id="uba-title">US vs. UK, Canada, NZ, and Australian Baking Measurements</title>
+  <desc id="uba-desc">Side-by-side comparison of cup volumes, tablespoon sizes, butter packs, and oven units across US Customary, UK/Canada/NZ Metric, and Australian Metric kitchens.</desc>
+  <rect width="800" height="420" rx="12" fill="#FAF8F5" />
+
+  <text x="28" y="40" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#1C1917">US vs. UK, Canada, NZ &amp; Australian Kitchen Standards</text>
+  <text x="28" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Cups, tablespoons, butter weights, and oven units compared side by side</text>
+
+  <!-- Card 1: United States -->
+  <g transform="translate(28, 88)">
+    <rect width="228" height="282" rx="10" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1.5" />
+    <text x="114" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1C1917">United States</text>
+    <text x="114" y="49" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">US Customary (cups &amp; sticks)</text>
+    <line x1="18" y1="64" x2="210" y2="64" stroke="#E7E5E4" stroke-width="1" />
+
+    <text x="20" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#78716C">MEASURING CUP</text>
+    <text x="20" y="109" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1C1917">236.6 mL</text>
+    <text x="20" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#44403C">120g AP flour (spooned)</text>
+
+    <text x="20" y="156" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#78716C">TABLESPOON</text>
+    <text x="20" y="175" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1C1917">14.8 mL (3 tsp)</text>
+    <text x="20" y="192" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#44403C">12.0g baking powder</text>
+
+    <text x="20" y="222" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#78716C">BUTTER PACK &amp; OVEN</text>
+    <text x="20" y="241" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1C1917">113.5g stick (4 oz)</text>
+    <text x="20" y="260" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#44403C">Oven in °F (350°F standard)</text>
+  </g>
+
+  <!-- Card 2: UK, Canada & NZ -->
+  <g transform="translate(286, 88)">
+    <rect width="228" height="282" rx="10" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1.5" />
+    <text x="114" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1C1917">UK, Canada &amp; NZ</text>
+    <text x="114" y="49" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">Metric cups or kitchen scale</text>
+    <line x1="18" y1="64" x2="210" y2="64" stroke="#E7E5E4" stroke-width="1" />
+
+    <text x="20" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#78716C">MEASURING CUP</text>
+    <text x="20" y="109" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1C1917">250 mL (scales in UK)</text>
+    <text x="20" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#44403C">126.8g plain flour</text>
+
+    <text x="20" y="156" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#78716C">TABLESPOON</text>
+    <text x="20" y="175" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1C1917">15 mL (3 tsp)</text>
+    <text x="20" y="192" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#44403C">12.2g baking powder</text>
+
+    <text x="20" y="222" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#78716C">BUTTER PACK &amp; OVEN</text>
+    <text x="20" y="241" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1C1917">250g (UK/NZ) / 454g (CA)</text>
+    <text x="20" y="260" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#44403C">Oven in °C / Gas Mark</text>
+  </g>
+
+  <!-- Card 3: Australia (Highlighted) -->
+  <g transform="translate(544, 88)">
+    <rect width="228" height="282" rx="10" fill="#FFFFFF" stroke="#C2410C" stroke-width="2" />
+    <rect x="30" y="-11" width="168" height="22" rx="11" fill="#C2410C" />
+    <text x="114" y="4" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">WATCH THE 20 mL TBSP</text>
+
+    <text x="114" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#9A3412">Australia</text>
+    <text x="114" y="49" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">Metric cups + larger spoon</text>
+    <line x1="18" y1="64" x2="210" y2="64" stroke="#E7E5E4" stroke-width="1" />
+
+    <text x="20" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#78716C">MEASURING CUP</text>
+    <text x="20" y="109" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1C1917">250 mL</text>
+    <text x="20" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#44403C">126.8g plain flour</text>
+
+    <text x="20" y="156" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#9A3412">TABLESPOON (BIGGER)</text>
+    <text x="20" y="175" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#9A3412">20 mL (4 tsp)</text>
+    <text x="20" y="192" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#7C2D12">16.2g baking powder (+35%)</text>
+
+    <text x="20" y="222" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#78716C">BUTTER PACK &amp; OVEN</text>
+    <text x="20" y="241" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1C1917">250g block (8.8 oz)</text>
+    <text x="20" y="260" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#44403C">Oven in °C (Fan -20°C)</text>
+  </g>
+
+  <text x="28" y="398" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#78716C">Flour (120g/cup) &amp; baking powder (192g/cup) follow King Arthur Baking; butter (227g/cup) follows Land O'Lakes; Metric &amp; 20 mL weights scale by volume.</text>
+</svg>

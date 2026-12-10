@@ -1,6 +1,29 @@
 import type { Ingredient } from '../data/ingredients.ts';
 import type { CupStandard } from '../data/cupStandards.ts';
-import { DEFAULT_CUP_STANDARD } from '../data/cupStandards.ts';
+import { CUP_STANDARDS, DEFAULT_CUP_STANDARD } from '../data/cupStandards.ts';
+
+export interface CupStandardComparison {
+  standard: CupStandard;
+  formattedValue: string;
+  unitLabel: string;
+  practicalMeasure?: string;
+  effectiveGramsPerCup: number;
+}
+
+export interface RecipeBatchItem {
+  uid: string;
+  ingredientId: string;
+  direction: 'gramsToCups' | 'cupsToGrams';
+  baseValue: number;
+}
+
+export interface ScaledRecipeRow {
+  uid: string;
+  ingredient: Ingredient;
+  gramsFormatted: string;
+  cupsFormatted: string;
+  practicalMeasure: string;
+}
 
 export interface ConversionResult {
   grams: number;
@@ -79,7 +102,13 @@ export function convertGramsToCups(
 
   let tablespoonFormatted: string | undefined;
   let teaspoonFormatted: string | undefined;
-  const totalTbsp = rawCups * 16;
+  const tbspPerCup =
+    cupStandard.id === 'metric'
+      ? 250 / 15
+      : cupStandard.id === 'rice_cooker'
+      ? 12
+      : 16;
+  const totalTbsp = rawCups * tbspPerCup;
   tablespoonFormatted = `${formatDecimal(totalTbsp)} tbsp`;
   teaspoonFormatted = `${formatDecimal(totalTbsp * 3)} tsp`;
 
@@ -229,7 +258,13 @@ export function formatPracticalMeasure(
   // Number of quarter-teaspoons per cup:
   // US Customary / US Legal: 16 tbsp * 3 tsp * 4 = 192 quarter-tsp.
   // Metric (250 mL): 250 mL / 1.25 mL = 200 quarter-tsp.
-  const unitsPerCup = cupStandard.id === 'metric' ? 200 : 192;
+  // Rice Cooker (180 mL): 180 mL / 1.25 mL = 144 quarter-tsp (12 metric tbsp).
+  const unitsPerCup =
+    cupStandard.id === 'metric'
+      ? 200
+      : cupStandard.id === 'rice_cooker'
+      ? 144
+      : 192;
   const totalQuarterTsp = cups * unitsPerCup;
 
   // Below-measurable-quantity rule: positive volume less than ¼ teaspoon (< 1 quarter-teaspoon)
@@ -338,6 +373,80 @@ function createZeroResult(ingredient: Ingredient, cupStandard: CupStandard): Con
       state: ingredient.state,
       method: ingredient.measurementMethod
     }
+  };
+}
+
+/**
+ * Compares a conversion across all supported cup standards (US Customary, US Legal, Metric, Rice Cooker).
+ */
+export function compareAcrossCupStandards(
+  value: number,
+  direction: 'gramsToCups' | 'cupsToGrams',
+  ingredient: Ingredient
+): CupStandardComparison[] {
+  const safeVal = !isFinite(value) || isNaN(value) || value < 0 ? 0 : value;
+  return Object.values(CUP_STANDARDS).map((cs) => {
+    const effectiveGramsPerCup =
+      Math.round(ingredient.gramsPerReferenceCup * (cs.volumeMl / ingredient.referenceCupMl) * 10) / 10;
+
+    if (direction === 'gramsToCups') {
+      const res = convertGramsToCups(safeVal, ingredient, cs);
+      const unitLabel =
+        res.decimalCupsFormatted === '1' || res.decimalCupsFormatted === '<0.01' ? 'cup' : 'cups';
+      return {
+        standard: cs,
+        formattedValue: res.decimalCupsFormatted,
+        unitLabel,
+        practicalMeasure: res.practicalMeasure,
+        effectiveGramsPerCup
+      };
+    }
+
+    const rawGrams = convertCupsToGrams(safeVal, ingredient, cs);
+    return {
+      standard: cs,
+      formattedValue: formatGramDecimal(rawGrams),
+      unitLabel: 'g',
+      effectiveGramsPerCup
+    };
+  });
+}
+
+/**
+ * Scales a saved recipe batch item by a multiplier and formats both grams and cups for a target cup standard.
+ */
+export function scaleRecipeItem(
+  item: RecipeBatchItem,
+  ingredient: Ingredient,
+  multiplier: number,
+  cupStandard: CupStandard = DEFAULT_CUP_STANDARD
+): ScaledRecipeRow {
+  const safeMult = !isFinite(multiplier) || isNaN(multiplier) || multiplier <= 0 ? 1 : multiplier;
+
+  if (item.direction === 'gramsToCups') {
+    const scaledGrams = item.baseValue * safeMult;
+    const res = convertGramsToCups(scaledGrams, ingredient, cupStandard);
+    const cupUnit =
+      res.decimalCupsFormatted === '1' || res.decimalCupsFormatted === '<0.01' ? 'cup' : 'cups';
+    return {
+      uid: item.uid,
+      ingredient,
+      gramsFormatted: `${formatGramDecimal(scaledGrams)}g`,
+      cupsFormatted: `${res.decimalCupsFormatted} ${cupUnit}`,
+      practicalMeasure: res.practicalMeasure
+    };
+  }
+
+  const scaledCups = item.baseValue * safeMult;
+  const rawGrams = convertCupsToGrams(scaledCups, ingredient, cupStandard);
+  const cupsStr = formatCupDecimal(scaledCups);
+  const cupUnit = cupsStr === '1' || cupsStr === '<0.01' ? 'cup' : 'cups';
+  return {
+    uid: item.uid,
+    ingredient,
+    gramsFormatted: `${formatGramDecimal(rawGrams)}g`,
+    cupsFormatted: `${cupsStr} ${cupUnit}`,
+    practicalMeasure: formatPracticalMeasure(scaledCups, cupStandard)
   };
 }
 

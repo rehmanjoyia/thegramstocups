@@ -24,7 +24,7 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fraunces-latin-wght-normal-ukD16Tqj.woff2">
 
-  <!-- Google Fonts: Fraunces, Playfair Display & Plus Jakarta Sans -->
+  <!-- DNS Prefetch for Analytics -->
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://www.google-analytics.com">
   <link rel="stylesheet" href="/src/styles/main.css" />
@@ -39,7 +39,14 @@
       "@id": "https://thegramstocups.com/contact/#webpage",
       "url": "https://thegramstocups.com/contact/",
       "name": "Contact The Grams to Cups | Questions & Corrections",
-      "description": "Have a conversion question, spotted an error or need another ingredient? Send a message through our contact form or email The Grams to Cups directly."
+      "description": "Have a conversion question, spotted an error or need another ingredient? Send a message through our contact form or email The Grams to Cups directly.",
+      "isPartOf": {
+        "@id": "https://thegramstocups.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thegramstocups.com/#organization"
+      },
+      "inLanguage": "en"
     },
     {
       "@type": "BreadcrumbList",
@@ -121,6 +128,7 @@
               <li><a href="/grams-to-cups/honey/" class="dropdown-link" role="menuitem">Honey</a></li>
             </ul>
           </li>
+          <li class="nav-item"><a href="/guides/" class="nav-link">Guides</a></li>
           <li class="nav-item"><a href="/cup-sizes/" class="nav-link">Cup Sizes</a></li>
           <li class="nav-item"><a href="/grams-per-cup/" class="nav-link">Density Chart</a></li>
           <li class="nav-item"><a href="/methodology/" class="nav-link">Methodology</a></li>
@@ -179,6 +187,7 @@
         <div class="mobile-nav-group">
           <div class="mobile-nav-group-title">Guides &amp; Standards</div>
           <ul class="mobile-nav-list">
+            <li><a href="/guides/" class="mobile-nav-link">All Baking Guides</a></li>
             <li><a href="/cup-sizes/" class="mobile-nav-link">Cup Sizes</a></li>
             <li><a href="/grams-per-cup/" class="mobile-nav-link">Density Chart</a></li>
             <li><a href="/methodology/" class="mobile-nav-link">Methodology</a></li>
@@ -367,7 +376,7 @@
 
         <h2 class="section-title">Suggest an ingredient or improvement</h2>
         <p>
-          Tell us which ingredient or feature would help you and how you would use it. For ingredient requests, be specific about the type and preparation—for example, cooked rice rather than dry rice. A published weight reference is helpful if you have one.
+          Tell us which ingredient or feature would help you and how you would use it. For ingredient requests, be specific about the type and preparation, for example, cooked rice rather than dry rice. A published weight reference is helpful if you have one.
         </p>
 
         <h2 class="section-title">Looking for a quick explanation?</h2>
@@ -412,6 +421,7 @@
         <div>
           <h3 class="footer-title">Reference Tools</h3>
           <ul class="footer-links">
+            <li><a href="/guides/">Baking &amp; Measurement Guides</a></li>
             <li><a href="/cups-to-grams/">Cups to Grams Converter</a></li>
             <li><a href="/50-grams-to-cups/">50 Grams to Cups Matrix</a></li>
             <li><a href="/100-grams-to-cups/">100 Grams to Cups Matrix</a></li>

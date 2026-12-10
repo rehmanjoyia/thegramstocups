@@ -635,6 +635,34 @@ body.menu-open {
   box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12);
 }
 
+.ingredient-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ingredient-count-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--bg-section-alt);
+  border: 1px solid var(--border-subtle);
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+}
+
+.ingredient-search-wrap {
+  margin-bottom: 0.25rem;
+}
+
+.ingredient-search-input {
+  height: 38px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0 0.75rem;
+}
+
 /* Results Display Box (Zero CLS Reserved) */
 .results-box {
   background-color: var(--bg-section-alt);
@@ -740,6 +768,276 @@ body.menu-open {
 
 .alt-toggle-link:hover {
   color: var(--brand-terracotta-hover);
+}
+
+/* Side-by-Side Cup Standard Comparator */
+.cup-compare-section {
+  margin: 0.75rem 0 0.5rem 0;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-medium);
+}
+
+.cup-compare-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.cup-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+@media (min-width: 600px) {
+  .cup-compare-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.cup-compare-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.55rem 0.65rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cup-compare-tile:hover {
+  border-color: var(--brand-terracotta);
+}
+
+.cup-compare-tile.active {
+  border-color: var(--brand-terracotta);
+  background-color: var(--bg-badge);
+  box-shadow: 0 0 0 1px var(--brand-terracotta);
+}
+
+.cup-compare-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.cup-compare-vol {
+  font-size: 0.688rem;
+  color: var(--text-muted);
+}
+
+.cup-compare-val {
+  font-size: 0.938rem;
+  font-weight: 700;
+  color: var(--text-ink);
+  margin-top: 0.15rem;
+}
+
+/* Recipe Batch Action Row & Panel */
+.results-action-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+  margin: 0.625rem 0 0.25rem 0;
+}
+
+.btn-add-recipe {
+  background-color: var(--bg-card);
+  border: 1px solid var(--brand-terracotta);
+  color: var(--brand-terracotta);
+  font-family: var(--font-sans);
+  font-size: 0.813rem;
+  font-weight: 700;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-add-recipe:hover:not(:disabled) {
+  background-color: var(--brand-terracotta);
+  color: #FFFFFF;
+}
+
+.btn-add-recipe:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.recipe-saved-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.recipe-batch-card {
+  margin-top: 1.25rem;
+  padding: 1.15rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+}
+
+.recipe-batch-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.recipe-batch-title {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-ink);
+}
+
+.recipe-batch-sub {
+  font-size: 0.813rem;
+  color: var(--text-secondary);
+}
+
+.recipe-scale-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.recipe-scale-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-right: 0.2rem;
+}
+
+.recipe-scale-btn {
+  background-color: var(--bg-section-alt);
+  border: 1px solid var(--border-medium);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.28rem 0.55rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.recipe-scale-btn.active {
+  background-color: var(--brand-terracotta);
+  border-color: var(--brand-terracotta);
+  color: #FFFFFF;
+}
+
+.recipe-table-wrap {
+  margin: 0.5rem 0 0.85rem 0;
+}
+
+.recipe-batch-table th,
+.recipe-batch-table td {
+  padding: 0.5rem 0.65rem;
+  font-size: 0.875rem;
+}
+
+.recipe-row-state {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.btn-remove-recipe-item {
+  background: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+}
+
+.btn-remove-recipe-item:hover {
+  color: var(--brand-terracotta);
+  border-color: var(--brand-terracotta);
+}
+
+.recipe-batch-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-copy-recipe {
+  background-color: var(--brand-terracotta);
+  border: 1px solid var(--brand-terracotta);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.813rem;
+  font-weight: 700;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.btn-copy-recipe:hover {
+  background-color: var(--brand-terracotta-hover);
+}
+
+.btn-clear-recipe {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.813rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.btn-clear-recipe:hover {
+  color: var(--brand-terracotta);
+}
+
+/* Editorial SVG Figures */
+.editorial-figure {
+  margin: 1.75rem auto;
+  max-width: 800px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.editorial-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.editorial-figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.844rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 0 0.5rem;
 }
 
 /* Quick Fraction Shortcut Buttons */

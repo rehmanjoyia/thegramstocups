@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-labelledby="yog-title yog-desc">
+  <title id="yog-title">Plain and Greek Yogurt Grams to Cups Visual Guide</title>
+  <desc id="yog-desc">Side-by-side comparison of 100g recipe portion, 150g single pot, 170g 6 oz cup, and 245g full 1 US cup of plain or Greek yogurt.</desc>
+  <rect width="800" height="400" rx="12" fill="#FAF8F5" />
+
+  <text x="32" y="42" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#1C1917">Plain &amp; Greek Yogurt Weights in Cups</text>
+  <text x="32" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Common recipe weights and grocery cups compared in US (236.6 mL) and Metric (250 mL) cups</text>
+
+  <!-- Card 1: 100g Highlighted (fill height proportional to 100/245 = 40.8%) -->
+  <g transform="translate(32, 86)">
+    <rect width="172" height="270" rx="10" fill="#FFFFFF" stroke="#C2410C" stroke-width="2" />
+    <rect x="34" y="-10" width="104" height="20" rx="10" fill="#C2410C" />
+    <text x="86" y="4" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">TOP SEARCH</text>
+    <text x="86" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#9A3412">100g Yogurt</text>
+    <text x="86" y="46" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">Recipe portion (~97 mL)</text>
+    <rect x="46" y="64" width="80" height="112" rx="6" fill="#F5F2EB" stroke="#C2410C" stroke-width="1.5" />
+    <rect x="48" y="130" width="76" height="44" rx="4" fill="#C2410C" opacity="0.24" />
+    <text x="86" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#7C2D12">0.41 cup</text>
+    <text x="86" y="198" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#1C1917">&#188; c + 2 tbsp + 1&#189; tsp</text>
+    <text x="86" y="220" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#44403C">Metric cup: 0.39</text>
+    <text x="86" y="242" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">~3.5 oz weight</text>
+  </g>
+
+  <!-- Card 2: 150g Pot (fill = 150/245 = 61.2%) -->
+  <g transform="translate(220, 86)">
+    <rect width="172" height="270" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+    <text x="86" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1C1917">150g Single Pot</text>
+    <text x="86" y="46" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">5.3 oz cup (~145 mL)</text>
+    <rect x="46" y="64" width="80" height="112" rx="6" fill="#F5F2EB" stroke="#D6D3D1" stroke-width="1.5" />
+    <rect x="48" y="108" width="76" height="66" rx="4" fill="#B45309" opacity="0.20" />
+    <text x="86" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1C1917">0.61 cup</text>
+    <text x="86" y="198" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#44403C">&#189; c + 1 tbsp + 2&#189; tsp</text>
+    <text x="86" y="220" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#44403C">Metric cup: 0.58</text>
+    <text x="86" y="242" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">Standard EU/US pot</text>
+  </g>
+
+  <!-- Card 3: 170g Classic 6 oz Pot (fill = 170/245 = 69.4%) -->
+  <g transform="translate(408, 86)">
+    <rect width="172" height="270" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+    <text x="86" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1C1917">170g Yogurt</text>
+    <text x="86" y="46" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">Classic 6 oz cup (~164 mL)</text>
+    <rect x="46" y="64" width="80" height="112" rx="6" fill="#F5F2EB" stroke="#D6D3D1" stroke-width="1.5" />
+    <rect x="48" y="99" width="76" height="75" rx="4" fill="#B45309" opacity="0.25" />
+    <text x="86" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1C1917">0.69 cup</text>
+    <text x="86" y="198" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#44403C">&#189; c + 3 tbsp + &#188; tsp</text>
+    <text x="86" y="220" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#44403C">Metric cup: 0.66</text>
+    <text x="86" y="242" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">Just under &#190; US cup</text>
+  </g>
+
+  <!-- Card 4: 245g Full 1 US Cup (fill = 100%) -->
+  <g transform="translate(596, 86)">
+    <rect width="172" height="270" rx="10" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1.5" />
+    <text x="86" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1C1917">245g Yogurt</text>
+    <text x="86" y="46" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">Full 1 US cup (~236.6 mL)</text>
+    <rect x="46" y="64" width="80" height="112" rx="6" fill="#F5F2EB" stroke="#B45309" stroke-width="1.5" />
+    <rect x="48" y="66" width="76" height="108" rx="4" fill="#B45309" opacity="0.34" />
+    <text x="86" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1C1917">1 cup</text>
+    <text x="86" y="198" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#44403C">16 US tbsp (15.3g/tbsp)</text>
+    <text x="86" y="220" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#44403C">Metric cup: 0.95</text>
+    <text x="86" y="242" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">1 Metric cup = 258.9g</text>
+  </g>
+
+  <text x="32" y="384" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#78716C">Based on USDA FoodData Central (245g per 236.6 mL US cup for plain and Greek yogurt). Metric 250 mL cups scale proportionally.</text>
+</svg>

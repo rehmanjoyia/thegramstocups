@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-labelledby="idc-title idc-desc">
+  <title id="idc-title">Grams per 1 US Customary Cup (236.6 mL)</title>
+  <desc id="idc-desc">Horizontal bar chart comparing 11 baking and cooking staples in 1 US Customary cup from panko breadcrumbs at 50g to honey at 339g.</desc>
+  <rect width="800" height="460" rx="12" fill="#FAF8F5" />
+  <text x="36" y="42" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#1C1917">Grams per 1 US Customary Cup (236.6 mL)</text>
+  <text x="36" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Same measuring cup, dramatically different weights across 11 everyday kitchen staples</text>
+
+  <!-- Vertical grid lines: chart x=230..710 (480px span = 350g => 1.3714 px/g) -->
+  <g stroke="#E7E5E4" stroke-width="1">
+    <line x1="230" y1="84" x2="230" y2="412" />
+    <line x1="367" y1="84" x2="367" y2="412" />
+    <line x1="504" y1="84" x2="504" y2="412" />
+    <line x1="641" y1="84" x2="641" y2="412" />
+  </g>
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#78716C" text-anchor="middle">
+    <text x="230" y="429">0g</text>
+    <text x="367" y="429">100g</text>
+    <text x="504" y="429">200g</text>
+    <text x="641" y="429">300g</text>
+  </g>
+
+  <!-- 11 Rows, 29px step starting y=92 -->
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="13">
+    <!-- 1. Panko 50g -> 69px -->
+    <text x="218" y="106" text-anchor="end" fill="#1C1917" font-weight="600">Panko Breadcrumbs</text>
+    <rect x="230" y="91" width="69" height="19" rx="4" fill="#D6D3D1" />
+    <text x="307" y="105" fill="#44403C" font-weight="700">50g</text>
+
+    <!-- 2. Cocoa 84g -> 115px -->
+    <text x="218" y="135" text-anchor="end" fill="#1C1917" font-weight="600">Cocoa Powder (unsweetened)</text>
+    <rect x="230" y="120" width="115" height="19" rx="4" fill="#A8A29E" />
+    <text x="353" y="134" fill="#44403C" font-weight="700">84g</text>
+
+    <!-- 3. Rolled Oats 89g -> 122px -->
+    <text x="218" y="164" text-anchor="end" fill="#1C1917" font-weight="600">Rolled Oats (dry)</text>
+    <rect x="230" y="149" width="122" height="19" rx="4" fill="#A8A29E" />
+    <text x="360" y="163" fill="#44403C" font-weight="700">89g</text>
+
+    <!-- 4. Powdered Sugar 113g -> 155px -->
+    <text x="218" y="193" text-anchor="end" fill="#1C1917" font-weight="600">Powdered Sugar (unsifted)</text>
+    <rect x="230" y="178" width="155" height="19" rx="4" fill="#C2410C" opacity="0.62" />
+    <text x="393" y="192" fill="#44403C" font-weight="700">113g</text>
+
+    <!-- 5. AP Flour 120g -> 165px -->
+    <text x="218" y="222" text-anchor="end" fill="#1C1917" font-weight="700">All-Purpose Flour (spooned)</text>
+    <rect x="230" y="207" width="165" height="19" rx="4" fill="#C2410C" />
+    <text x="403" y="221" fill="#9A3412" font-weight="700">120g</text>
+
+    <!-- 6. Raw White Rice 185g -> 254px -->
+    <text x="218" y="251" text-anchor="end" fill="#1C1917" font-weight="600">Uncooked White Rice</text>
+    <rect x="230" y="236" width="254" height="19" rx="4" fill="#C2410C" opacity="0.72" />
+    <text x="492" y="250" fill="#44403C" font-weight="700">185g</text>
+
+    <!-- 7. Granulated Sugar 198g -> 272px -->
+    <text x="218" y="280" text-anchor="end" fill="#1C1917" font-weight="600">Granulated White Sugar</text>
+    <rect x="230" y="265" width="272" height="19" rx="4" fill="#C2410C" opacity="0.82" />
+    <text x="510" y="279" fill="#44403C" font-weight="700">198g</text>
+
+    <!-- 8. Olive Oil 216g -> 296px -->
+    <text x="218" y="309" text-anchor="end" fill="#1C1917" font-weight="600">Olive Oil</text>
+    <rect x="230" y="294" width="296" height="19" rx="4" fill="#B45309" opacity="0.75" />
+    <text x="534" y="308" fill="#44403C" font-weight="700">216g</text>
+
+    <!-- 9. Butter 227g -> 311px -->
+    <text x="218" y="338" text-anchor="end" fill="#1C1917" font-weight="600">Butter (2 US sticks)</text>
+    <rect x="230" y="323" width="311" height="19" rx="4" fill="#B45309" opacity="0.88" />
+    <text x="549" y="337" fill="#44403C" font-weight="700">227g</text>
+
+    <!-- 10. Whole Milk 244g -> 335px -->
+    <text x="218" y="367" text-anchor="end" fill="#1C1917" font-weight="600">Whole Milk (3.3% fat)</text>
+    <rect x="230" y="352" width="335" height="19" rx="4" fill="#7C2D12" opacity="0.78" />
+    <text x="573" y="366" fill="#44403C" font-weight="700">244g</text>
+
+    <!-- 11. Honey 339g -> 465px -->
+    <text x="218" y="396" text-anchor="end" fill="#1C1917" font-weight="700">Honey (strained liquid)</text>
+    <rect x="230" y="381" width="465" height="19" rx="4" fill="#7C2D12" />
+    <text x="703" y="395" fill="#7C2D12" font-weight="700">339g</text>
+  </g>
+
+  <text x="36" y="448" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#78716C">Sources: King Arthur Baking Company, Land O'Lakes, and USDA Home &amp; Garden Bulletin 72.</text>
+</svg>

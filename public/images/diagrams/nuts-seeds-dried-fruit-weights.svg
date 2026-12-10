@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="nsd-title nsd-desc">
+  <title id="nsd-title">1 US Cup (236.6 mL) Weight Across 8 Nuts, Seeds, Coconut &amp; Raisin Entries</title>
+  <desc id="nsd-desc">Horizontal bar chart comparing 1 US Customary cup weights from shredded coconut (85g), flaxseed meal (100g), chopped walnuts (113g), whole almonds (142g), chia seeds (148g), and loose raisins (149g) up to packed raisins (170g) and peanut butter (270g).</desc>
+  <rect width="800" height="440" rx="12" fill="#FAF8F5" />
+
+  <text x="32" y="38" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#1C1917">1 US Customary Cup Across Nuts, Seeds &amp; Dried Fruit</text>
+  <text x="32" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Fluffy coconut flakes weigh 85g per cup, while packed raisins hit 170g and peanut butter reaches 270g</text>
+
+  <rect x="28" y="76" width="744" height="296" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+
+  <!-- Row 1: Shredded Sweetened Coconut 85g (106.3px at 1.25px/g) -->
+  <text x="228" y="108" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C">Shredded Coconut</text>
+  <rect x="240" y="94" width="106.3" height="18" rx="4" fill="#D97706" opacity="0.38" />
+  <text x="356.3" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1C1917">85g (5.3g / tbsp)</text>
+
+  <!-- Row 2: Ground Flaxseed Meal 100g (125px) -->
+  <text x="228" y="142" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C">Ground Flaxseed Meal</text>
+  <rect x="240" y="128" width="125" height="18" rx="4" fill="#D97706" opacity="0.46" />
+  <text x="375" y="142" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1C1917">100g (6.3g / tbsp)</text>
+
+  <!-- Row 3: Chopped Walnuts 113g (141.3px) -->
+  <text x="228" y="176" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C">Chopped Walnuts</text>
+  <rect x="240" y="162" width="141.3" height="18" rx="4" fill="#B45309" opacity="0.50" />
+  <text x="391.3" y="176" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1C1917">113g (7.1g / tbsp)</text>
+
+  <!-- Row 4: Whole Almonds 142g (177.5px) -->
+  <text x="228" y="210" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C">Whole Almonds</text>
+  <rect x="240" y="196" width="177.5" height="18" rx="4" fill="#B45309" opacity="0.62" />
+  <text x="427.5" y="210" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1C1917">142g (8.9g / tbsp)</text>
+
+  <!-- Row 5: Chia Seeds 148g (185px) -->
+  <text x="228" y="244" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C">Chia Seeds</text>
+  <rect x="240" y="230" width="185" height="18" rx="4" fill="#78716C" opacity="0.68" />
+  <text x="435" y="244" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1C1917">148g (9.3g / tbsp)</text>
+
+  <!-- Row 6: Raisins (Loose) 149g (186.3px) -->
+  <text x="228" y="278" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C">Raisins (Loose)</text>
+  <rect x="240" y="264" width="186.3" height="18" rx="4" fill="#A8A29E" opacity="0.72" />
+  <text x="436.3" y="278" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1C1917">149g (9.3g / tbsp)</text>
+
+  <!-- Row 7: Raisins (Packed) 170g Highlighted (212.5px) -->
+  <text x="228" y="312" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#9A3412">Raisins (Packed)</text>
+  <rect x="240" y="298" width="212.5" height="18" rx="4" fill="#C2410C" opacity="0.90" />
+  <text x="462.5" y="312" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#9A3412">170g (+21g vs. loose)</text>
+
+  <!-- Row 8: Peanut Butter 270g (337.5px) -->
+  <text x="228" y="346" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C">Peanut Butter</text>
+  <rect x="240" y="332" width="337.5" height="18" rx="4" fill="#7C2D12" opacity="0.82" />
+  <text x="587.5" y="346" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1C1917">270g (16.9g / tbsp)</text>
+
+  <!-- Bottom Note Band -->
+  <rect x="28" y="386" width="744" height="34" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1" />
+  <text x="400" y="407" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#9A3412">Cut &amp; packing shift weights: whole almonds (142g) vs. almond flour (96g) | loose raisins (149g) vs. packed (170g)</text>
+</svg>

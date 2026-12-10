@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="bws-title bws-desc">
+  <title id="bws-title">4 Fast Ways to Measure Grams Without a Kitchen Scale</title>
+  <desc id="bws-desc">Four visual kitchen reference cards covering butter wrapper marks, spoon-and-level dry powders, grocery package weights, and sticky or packed pantry shortcuts.</desc>
+  <rect width="800" height="420" rx="12" fill="#FAF8F5" />
+
+  <text x="32" y="38" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#1C1917">4 Fast Ways to Measure Grams Without a Kitchen Scale</text>
+  <text x="32" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C">Use wrappers, package weights, and smart scooping to keep cup-measured bakes consistent</text>
+
+  <!-- Card 1: Top Left -->
+  <rect x="28" y="78" width="364" height="154" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+  <rect x="42" y="92" width="336" height="28" rx="6" fill="#FFF7ED" />
+  <text x="54" y="111" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#C2410C">1. Butter Wrapper Marks</text>
+  <text x="48" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C"><tspan font-weight="700" fill="#1C1917">1 US tbsp slice</tspan> = 14.2g</text>
+  <text x="48" y="166" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C"><tspan font-weight="700" fill="#1C1917">1/2 stick (1/4 cup)</tspan> = 56.8g</text>
+  <text x="48" y="188" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C"><tspan font-weight="700" fill="#1C1917">1 stick (1/2 cup)</tspan> = 113.5g</text>
+  <text x="48" y="210" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C"><tspan font-weight="700" fill="#1C1917">2 sticks (1 cup)</tspan> = 227g</text>
+
+  <!-- Card 2: Top Right -->
+  <rect x="408" y="78" width="364" height="154" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+  <rect x="422" y="92" width="336" height="28" rx="6" fill="#FEF3C7" />
+  <text x="434" y="111" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#B45309">2. Spoon &amp; Level Dry Powders</text>
+  <text x="428" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C"><tspan font-weight="700" fill="#1C1917">AP Flour:</tspan> 120g/cup (7.5g/tbsp)</text>
+  <text x="428" y="166" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C"><tspan font-weight="700" fill="#1C1917">Powdered Sugar:</tspan> 113g/cup unsifted</text>
+  <text x="428" y="188" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C"><tspan font-weight="700" fill="#1C1917">Cocoa Powder:</tspan> 84g/cup (5.3g/tbsp)</text>
+  <text x="428" y="210" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#78716C">Never dip the cup straight into the bag</text>
+
+  <!-- Card 3: Bottom Left -->
+  <rect x="28" y="246" width="364" height="154" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+  <rect x="42" y="260" width="336" height="28" rx="6" fill="#F5F5F4" />
+  <text x="54" y="279" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#44403C">3. Package &amp; Packet Math</text>
+  <text x="48" y="312" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C"><tspan font-weight="700" fill="#1C1917">1 yeast packet:</tspan> 7g (2 1/4 tsp)</text>
+  <text x="48" y="334" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C"><tspan font-weight="700" fill="#1C1917">1/2 bag choc chips:</tspan> 170g (1 cup)</text>
+  <text x="48" y="356" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C"><tspan font-weight="700" fill="#1C1917">1 brick cream cheese:</tspan> 227g (1 cup)</text>
+  <text x="48" y="378" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C"><tspan font-weight="700" fill="#1C1917">1 lb powdered sugar:</tspan> ~4 cups (454g)</text>
+
+  <!-- Card 4: Bottom Right -->
+  <rect x="408" y="246" width="364" height="154" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+  <rect x="422" y="260" width="336" height="28" rx="6" fill="#FFF7ED" />
+  <text x="434" y="279" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#9A3412">4. Sticky &amp; Packed Goods</text>
+  <text x="428" y="312" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C"><tspan font-weight="700" fill="#1C1917">Packed Brown Sugar:</tspan> 213g/cup</text>
+  <text x="428" y="334" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C"><tspan font-weight="700" fill="#1C1917">Honey:</tspan> 339g/cup (oil spoon first)</text>
+  <text x="428" y="356" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C"><tspan font-weight="700" fill="#1C1917">Peanut Butter:</tspan> 270g/cup</text>
+  <text x="428" y="378" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#78716C">Read clear liquid jugs at eye level</text>
+</svg>

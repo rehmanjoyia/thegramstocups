@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="g50-title g50-desc">
+  <title id="g50-title">How Much of a US Cup Do 50g and 100g Fill?</title>
+  <desc id="g50-desc">Side-by-side cup fill chart comparing 50g and 100g across rolled oats, all-purpose flour, granulated sugar, butter, and honey.</desc>
+  <rect width="800" height="420" rx="12" fill="#FAF8F5" />
+  <text x="36" y="42" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#1C1917">How Much of a US Cup Do 50g and 100g Fill?</text>
+  <text x="36" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Proportional fill in a 236.6 mL US Customary cup — lighter ingredients take up far more space</text>
+
+  <!-- Legend -->
+  <rect x="520" y="26" width="14" height="14" rx="3" fill="#D97706" opacity="0.55" />
+  <text x="540" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#44403C">50g</text>
+  <rect x="595" y="26" width="14" height="14" rx="3" fill="#C2410C" />
+  <text x="615" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1C1917">100g</text>
+
+  <!-- Grid: x=200..720 (520px = 1.25 cups => 416px per 1.0 cup) -->
+  <g stroke="#E7E5E4" stroke-width="1">
+    <line x1="200" y1="84" x2="200" y2="372" />
+    <line x1="304" y1="84" x2="304" y2="372" />
+    <line x1="408" y1="84" x2="408" y2="372" />
+    <line x1="512" y1="84" x2="512" y2="372" />
+    <line x1="616" y1="84" x2="616" y2="372" stroke="#D6D3D1" stroke-dasharray="4 3" />
+  </g>
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#78716C" text-anchor="middle">
+    <text x="200" y="390">0</text>
+    <text x="304" y="390">¼ cup (0.25)</text>
+    <text x="408" y="390">½ cup (0.5)</text>
+    <text x="512" y="390">¾ cup (0.75)</text>
+    <text x="616" y="390" font-weight="700" fill="#1C1917">1 cup (1.0)</text>
+  </g>
+
+  <!-- 5 Ingredients, 54px rows -->
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="13">
+    <!-- Rolled Oats (89g/cup): 50g=0.56 (233px), 100g=1.12 (466px) -->
+    <text x="188" y="114" text-anchor="end" font-weight="700" fill="#1C1917">Rolled Oats</text>
+    <rect x="200" y="92" width="233" height="16" rx="3" fill="#D97706" opacity="0.55" />
+    <text x="441" y="104" font-size="11.5" font-weight="700" fill="#44403C">0.56 cups</text>
+    <rect x="200" y="112" width="466" height="16" rx="3" fill="#C2410C" />
+    <text x="674" y="124" font-size="11.5" font-weight="700" fill="#9A3412">1.12 cups</text>
+
+    <!-- AP Flour (120g/cup): 50g=0.42 (175px), 100g=0.83 (345px) -->
+    <text x="188" y="168" text-anchor="end" font-weight="700" fill="#1C1917">All-Purpose Flour</text>
+    <rect x="200" y="146" width="175" height="16" rx="3" fill="#D97706" opacity="0.55" />
+    <text x="383" y="158" font-size="11.5" font-weight="700" fill="#44403C">0.42 cups</text>
+    <rect x="200" y="166" width="345" height="16" rx="3" fill="#C2410C" />
+    <text x="553" y="178" font-size="11.5" font-weight="700" fill="#9A3412">0.83 cups</text>
+
+    <!-- Granulated Sugar (198g/cup): 50g=0.25 (104px), 100g=0.51 (212px) -->
+    <text x="188" y="222" text-anchor="end" font-weight="700" fill="#1C1917">Granulated Sugar</text>
+    <rect x="200" y="200" width="104" height="16" rx="3" fill="#D97706" opacity="0.55" />
+    <text x="312" y="212" font-size="11.5" font-weight="700" fill="#44403C">0.25 cups (¼ cup)</text>
+    <rect x="200" y="220" width="212" height="16" rx="3" fill="#C2410C" />
+    <text x="420" y="232" font-size="11.5" font-weight="700" fill="#9A3412">0.51 cups (½ cup)</text>
+
+    <!-- Butter (227g/cup): 50g=0.22 (92px), 100g=0.44 (183px) -->
+    <text x="188" y="276" text-anchor="end" font-weight="700" fill="#1C1917">Butter</text>
+    <rect x="200" y="254" width="92" height="16" rx="3" fill="#D97706" opacity="0.55" />
+    <text x="300" y="266" font-size="11.5" font-weight="700" fill="#44403C">0.22 cups</text>
+    <rect x="200" y="274" width="183" height="16" rx="3" fill="#C2410C" />
+    <text x="391" y="286" font-size="11.5" font-weight="700" fill="#9A3412">0.44 cups</text>
+
+    <!-- Honey (339g/cup): 50g=0.15 (62px), 100g=0.29 (121px) -->
+    <text x="188" y="330" text-anchor="end" font-weight="700" fill="#1C1917">Honey</text>
+    <rect x="200" y="308" width="62" height="16" rx="3" fill="#D97706" opacity="0.55" />
+    <text x="270" y="320" font-size="11.5" font-weight="700" fill="#44403C">0.15 cups</text>
+    <rect x="200" y="328" width="121" height="16" rx="3" fill="#C2410C" />
+    <text x="329" y="340" font-size="11.5" font-weight="700" fill="#9A3412">0.29 cups</text>
+  </g>
+
+  <text x="36" y="408" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#78716C">Calculated from site baselines (89g oats, 120g flour, 198g sugar, 227g butter, 339g honey per 236.6 mL US cup).</text>
+</svg>

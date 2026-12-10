@@ -4,3 +4,4 @@ dist
 .DS_Store
 *.log
 *.code-workspace
+gsc-data/

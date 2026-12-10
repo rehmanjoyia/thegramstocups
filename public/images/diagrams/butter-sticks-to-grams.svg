@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340" role="img" aria-labelledby="bsg-title bsg-desc">
+  <title id="bsg-title">US Butter Stick Wrapper Marks: Tablespoons, Cups and Grams</title>
+  <desc id="bsg-desc">Diagram of 1 standard US butter stick divided into 8 tablespoons totaling 113.5g (half cup), with 14.2g per tablespoon and 227g for 1 full cup (2 sticks).</desc>
+  <rect width="800" height="340" rx="12" fill="#FAF8F5" />
+  <text x="36" y="42" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#1C1917">US Butter Stick Wrapper Marks: Tablespoons &amp; Grams</text>
+  <text x="36" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">One standard US stick equals ½ cup (8 tablespoons / 113.5g) — cut right on the wrapper lines</text>
+
+  <!-- Stick container: x=60..740 (680px = 8 tbsp => 85px per tbsp) -->
+  <rect x="60" y="106" width="680" height="78" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+  <g stroke="#B45309" stroke-width="1.5" stroke-dasharray="5 3">
+    <line x1="145" y1="106" x2="145" y2="184" />
+    <line x1="230" y1="106" x2="230" y2="184" />
+    <line x1="315" y1="106" x2="315" y2="184" />
+    <line x1="400" y1="106" x2="400" y2="184" stroke-dasharray="none" stroke="#C2410C" stroke-width="2" />
+    <line x1="485" y1="106" x2="485" y2="184" />
+    <line x1="570" y1="106" x2="570" y2="184" />
+    <line x1="655" y1="106" x2="655" y2="184" />
+  </g>
+
+  <!-- Top tick labels -->
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#78716C" text-anchor="middle">
+    <text x="102" y="140" fill="#7C2D12">1 tbsp</text>
+    <text x="102" y="158" fill="#44403C">14.2g</text>
+    <text x="187" y="140" fill="#7C2D12">2 tbsp</text>
+    <text x="187" y="158" fill="#44403C">28.4g</text>
+    <text x="272" y="140" fill="#7C2D12">3 tbsp</text>
+    <text x="272" y="158" fill="#44403C">42.6g</text>
+    <text x="357" y="140" fill="#9A3412">4 tbsp</text>
+    <text x="357" y="158" fill="#9A3412">56.8g</text>
+    <text x="442" y="140" fill="#7C2D12">5 tbsp</text>
+    <text x="442" y="158" fill="#44403C">70.9g</text>
+    <text x="527" y="140" fill="#7C2D12">6 tbsp</text>
+    <text x="527" y="158" fill="#44403C">85.1g</text>
+    <text x="612" y="140" fill="#7C2D12">7 tbsp</text>
+    <text x="612" y="158" fill="#44403C">99.3g</text>
+    <text x="697" y="140" fill="#9A3412">8 tbsp</text>
+    <text x="697" y="158" fill="#9A3412">113.5g</text>
+  </g>
+
+  <!-- Cup marker callouts below stick -->
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700">
+    <line x1="230" y1="184" x2="230" y2="206" stroke="#78716C" stroke-width="1.5" />
+    <text x="230" y="222" text-anchor="middle" fill="#44403C">⅛ cup (28.4g)</text>
+
+    <line x1="400" y1="184" x2="400" y2="206" stroke="#C2410C" stroke-width="2" />
+    <text x="400" y="222" text-anchor="middle" fill="#9A3412">¼ cup / ½ stick (56.8g)</text>
+
+    <line x1="740" y1="184" x2="740" y2="206" stroke="#7C2D12" stroke-width="2" />
+    <text x="696" y="222" text-anchor="middle" fill="#7C2D12">½ cup / 1 stick (113.5g)</text>
+  </g>
+
+  <!-- Summary pills at bottom -->
+  <g transform="translate(60, 248)">
+    <rect width="328" height="48" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+    <text x="164" y="29" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#1C1917">1 US Cup = 2 Sticks = 227g (8 oz)</text>
+  </g>
+  <g transform="translate(412, 248)">
+    <rect width="328" height="48" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+    <text x="164" y="29" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#1C1917">1 Pound (lb) = 4 Sticks = 2 Cups = 454g</text>
+  </g>
+
+  <text x="36" y="324" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#78716C">Reference: Land O'Lakes butter table (227g per cup / 113.5g per stick). UK/European butter blocks typically weigh 250g.</text>
+</svg>

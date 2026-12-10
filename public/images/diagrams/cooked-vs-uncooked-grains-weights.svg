@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="cug-title cug-desc">
+  <title id="cug-title">1 US Cup (236.6 mL) Weight Across 8 Grains, Rice, Oats &amp; Breadcrumbs</title>
+  <desc id="cug-desc">Horizontal bar chart comparing 1 US Customary cup weights from panko breadcrumbs (50g), rolled oats (89g), yellow cornmeal (156g), cooked white rice (158g), dry steel-cut oats (176g), uncooked quinoa (177g), uncooked white rice (185g), and cooked brown rice (195g).</desc>
+  <rect width="800" height="440" rx="12" fill="#FAF8F5" />
+
+  <text x="32" y="38" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#1C1917">1 US Customary Cup Across 8 Grains, Oats &amp; Rice</text>
+  <text x="32" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C">Cooked white rice weighs 158g per fluffed cup (27g less than raw rice at 185g), while brown rice reaches 195g</text>
+
+  <rect x="28" y="76" width="744" height="296" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+
+  <!-- Row 1: Panko Breadcrumbs 50g (85px at 1.7px/g) -->
+  <text x="228" y="108" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C">Panko Breadcrumbs</text>
+  <rect x="240" y="94" width="85" height="18" rx="4" fill="#D97706" opacity="0.38" />
+  <text x="335" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1C1917">50g</text>
+
+  <!-- Row 2: Rolled Oats (Dry) 89g (151.3px) -->
+  <text x="228" y="142" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C">Rolled Oats (Dry)</text>
+  <rect x="240" y="128" width="151.3" height="18" rx="4" fill="#D97706" opacity="0.48" />
+  <text x="401.3" y="142" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1C1917">89g</text>
+
+  <!-- Row 3: Yellow Cornmeal 156g (265.2px) -->
+  <text x="228" y="176" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C">Yellow Cornmeal</text>
+  <rect x="240" y="162" width="265.2" height="18" rx="4" fill="#B45309" opacity="0.54" />
+  <text x="515.2" y="176" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1C1917">156g</text>
+
+  <!-- Row 4: Cooked White Rice 158g Highlighted (268.6px) -->
+  <text x="228" y="210" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#C2410C">Cooked White Rice</text>
+  <rect x="240" y="196" width="268.6" height="18" rx="4" fill="#C2410C" opacity="0.88" />
+  <text x="518.6" y="210" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#C2410C">158g (fluffed)</text>
+
+  <!-- Row 5: Steel-Cut Oats (Dry) 176g (299.2px) -->
+  <text x="228" y="244" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C">Steel-Cut Oats (Dry)</text>
+  <rect x="240" y="230" width="299.2" height="18" rx="4" fill="#78716C" opacity="0.68" />
+  <text x="549.2" y="244" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1C1917">176g</text>
+
+  <!-- Row 6: Uncooked Quinoa 177g (300.9px) -->
+  <text x="228" y="278" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C">Uncooked Quinoa</text>
+  <rect x="240" y="264" width="300.9" height="18" rx="4" fill="#A8A29E" opacity="0.72" />
+  <text x="550.9" y="278" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1C1917">177g</text>
+
+  <!-- Row 7: Uncooked White Rice 185g Highlighted (314.5px) -->
+  <text x="228" y="312" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#9A3412">Uncooked White Rice</text>
+  <rect x="240" y="298" width="314.5" height="18" rx="4" fill="#9A3412" opacity="0.90" />
+  <text x="564.5" y="312" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#9A3412">185g (dry)</text>
+
+  <!-- Row 8: Cooked Brown Rice 195g (331.5px) -->
+  <text x="228" y="346" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#44403C">Cooked Brown Rice</text>
+  <rect x="240" y="332" width="331.5" height="18" rx="4" fill="#7C2D12" opacity="0.82" />
+  <text x="581.5" y="346" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1C1917">195g</text>
+
+  <!-- Bottom Note Band -->
+  <rect x="28" y="386" width="744" height="34" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1" />
+  <text x="400" y="407" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#9A3412">1 US cup raw white rice (185g) yields ~3 cups (~474g): cooked rice weighs less per cup (158g) as grains swell</text>
+</svg>

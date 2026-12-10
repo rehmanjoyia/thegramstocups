@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="wl-title wl-desc">
+  <title id="wl-title">100 mL of Kitchen Liquids Weighed in Grams</title>
+  <desc id="wl-desc">Horizontal bar chart comparing the weight of 100 mL across eight kitchen liquids against water at 100g, from olive oil (91.3g) to honey (143.3g).</desc>
+  <rect width="800" height="420" rx="12" fill="#FAF8F5" />
+
+  <text x="32" y="40" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#1C1917">100 mL of Kitchen Liquids Weighed in Grams</text>
+  <text x="32" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">100 mL equals 100g only for water (1.00 g/mL): oils weigh less while syrups weigh much more</text>
+
+  <!-- Chart Container -->
+  <rect x="28" y="80" width="744" height="288" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+
+  <!-- Vertical 100g Water Reference Line (x = 215 + 240 = 455) -->
+  <line x1="455" y1="94" x2="455" y2="348" stroke="#C2410C" stroke-width="1.25" stroke-dasharray="4 4" opacity="0.7" />
+  <text x="455" y="362" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#9A3412">100g water baseline</text>
+
+  <!-- Row 1: Olive Oil (91.3g -> 219px) -->
+  <text x="202" y="114" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Olive Oil</text>
+  <rect x="215" y="100" width="219" height="20" rx="4" fill="#B45309" opacity="0.28" />
+  <text x="444" y="115" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1C1917" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">91.3g (0.91 g/mL)</text>
+
+  <!-- Row 2: Vegetable Oil (92.1g -> 221px) -->
+  <text x="202" y="146" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Vegetable / Canola Oil</text>
+  <rect x="215" y="132" width="221" height="20" rx="4" fill="#B45309" opacity="0.32" />
+  <text x="446" y="147" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1C1917" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">92.1g (0.92 g/mL)</text>
+
+  <!-- Row 3: Heavy Cream (95.9g -> 230px) -->
+  <text x="202" y="178" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Heavy Cream</text>
+  <rect x="215" y="164" width="230" height="20" rx="4" fill="#A8A29E" opacity="0.45" />
+  <text x="455" y="179" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1C1917" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">95.9g (0.96 g/mL)</text>
+
+  <!-- Row 4: Water Highlighted (100g -> 240px) -->
+  <text x="202" y="210" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#9A3412">Water (Baseline)</text>
+  <rect x="215" y="196" width="240" height="20" rx="4" fill="#C2410C" opacity="0.88" />
+  <text x="465" y="211" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#9A3412">100g (1.00 g/mL)</text>
+
+  <!-- Row 5: Whole Milk (103.1g -> 247px) -->
+  <text x="202" y="242" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Whole Milk</text>
+  <rect x="215" y="228" width="247" height="20" rx="4" fill="#B45309" opacity="0.45" />
+  <text x="472" y="243" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">103.1g (1.03 g/mL)</text>
+
+  <!-- Row 6: Plain Yogurt (103.6g -> 249px) -->
+  <text x="202" y="274" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Plain Yogurt</text>
+  <rect x="215" y="260" width="249" height="20" rx="4" fill="#B45309" opacity="0.52" />
+  <text x="474" y="275" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">103.6g (1.04 g/mL)</text>
+
+  <!-- Row 7: Maple Syrup (131.9g -> 317px) -->
+  <text x="202" y="306" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Maple Syrup</text>
+  <rect x="215" y="292" width="317" height="20" rx="4" fill="#7C2D12" opacity="0.55" />
+  <text x="542" y="307" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">131.9g (1.32 g/mL)</text>
+
+  <!-- Row 8: Honey (143.3g -> 344px) -->
+  <text x="202" y="338" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Honey</text>
+  <rect x="215" y="324" width="344" height="20" rx="4" fill="#7C2D12" opacity="0.80" />
+  <text x="569" y="339" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">143.3g (1.43 g/mL)</text>
+
+  <text x="32" y="396" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#78716C">1 cup water: 180g (180 mL Rice Cooker) | 236.6g (US Customary) | 240g (US Legal) | 250g (Metric).</text>
+</svg>

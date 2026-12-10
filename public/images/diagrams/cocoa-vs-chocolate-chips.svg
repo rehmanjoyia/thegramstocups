@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-labelledby="cc-title cc-desc">
+  <title id="cc-title">Cocoa Powder vs. Chocolate Chips Grams and Cups Comparison</title>
+  <desc id="cc-desc">Side-by-side comparison showing 1 US cup of cocoa powder (84g), 100g of cocoa powder (1.19 US cups), 1 US cup of chocolate chips (170g), and 100g of chocolate chips (0.59 US cups).</desc>
+  <rect width="800" height="400" rx="12" fill="#FAF8F5" />
+
+  <text x="32" y="42" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#1C1917">Cocoa Powder vs. Chocolate Chips: Cup Weights Compared</text>
+  <text x="32" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">100g of cocoa overflows 1 US cup, while 100g of chocolate chips barely fills three-fifths of a cup</text>
+
+  <!-- Card 1: 1 US Cup Cocoa Powder (84g) -->
+  <g transform="translate(32, 86)">
+    <rect width="172" height="270" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+    <text x="86" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1C1917">1 US Cup Cocoa</text>
+    <text x="86" y="46" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">236.6 mL spooned</text>
+    <rect x="46" y="64" width="80" height="112" rx="6" fill="#F5F2EB" stroke="#D6D3D1" stroke-width="1.5" />
+    <rect x="48" y="66" width="76" height="108" rx="4" fill="#7C2D12" opacity="0.22" />
+    <text x="86" y="124" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#1C1917">84g</text>
+    <text x="86" y="198" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#44403C">&#189; US cup = 42g</text>
+    <text x="86" y="220" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#44403C">1 US tbsp = 5.3g</text>
+    <text x="86" y="242" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">Metric cup = 88.8g</text>
+  </g>
+
+  <!-- Card 2: 100g Cocoa Powder (1.19 cups, Highlighted) -->
+  <g transform="translate(220, 86)">
+    <rect width="172" height="270" rx="10" fill="#FFFFFF" stroke="#C2410C" stroke-width="2" />
+    <rect x="34" y="-10" width="104" height="20" rx="10" fill="#C2410C" />
+    <text x="86" y="4" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">OVER 1 CUP</text>
+    <text x="86" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#9A3412">100g Cocoa</text>
+    <text x="86" y="46" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">Light aerated powder</text>
+    <rect x="46" y="64" width="80" height="112" rx="6" fill="#F5F2EB" stroke="#C2410C" stroke-width="1.5" />
+    <rect x="48" y="66" width="76" height="108" rx="4" fill="#C2410C" opacity="0.26" />
+    <text x="86" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#7C2D12">1.19 cups</text>
+    <text x="86" y="198" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#1C1917">1 c + 3 tbsp + &#188; tsp</text>
+    <text x="86" y="220" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#44403C">Metric cup: 1.13</text>
+    <text x="86" y="242" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">Lighter than flour</text>
+  </g>
+
+  <!-- Card 3: 1 US Cup Chocolate Chips (170g) -->
+  <g transform="translate(408, 86)">
+    <rect width="172" height="270" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+    <text x="86" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1C1917">1 US Cup Chips</text>
+    <text x="86" y="46" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">236.6 mL poured level</text>
+    <rect x="46" y="64" width="80" height="112" rx="6" fill="#F5F2EB" stroke="#D6D3D1" stroke-width="1.5" />
+    <rect x="48" y="66" width="76" height="108" rx="4" fill="#B45309" opacity="0.30" />
+    <text x="86" y="124" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#1C1917">170g</text>
+    <text x="86" y="198" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#44403C">&#189; US cup = 85g (3 oz)</text>
+    <text x="86" y="220" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#44403C">Metric cup = 179.6g</text>
+    <text x="86" y="242" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">2x denser than cocoa</text>
+  </g>
+
+  <!-- Card 4: 100g Chocolate Chips (0.59 cup, fill height ~59% = 66px) -->
+  <g transform="translate(596, 86)">
+    <rect width="172" height="270" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+    <text x="86" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1C1917">100g Chips</text>
+    <text x="86" y="46" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">Semi-sweet morsels</text>
+    <rect x="46" y="64" width="80" height="112" rx="6" fill="#F5F2EB" stroke="#B45309" stroke-width="1.5" />
+    <rect x="48" y="110" width="76" height="64" rx="4" fill="#B45309" opacity="0.24" />
+    <text x="86" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1C1917">0.59 cup</text>
+    <text x="86" y="198" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#44403C">&#189; c + 1 tbsp + 1&#188; tsp</text>
+    <text x="86" y="220" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#44403C">Metric cup: 0.56</text>
+    <text x="86" y="242" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78716C">12 oz (340g) bag = 2 c</text>
+  </g>
+
+  <text x="32" y="384" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#78716C">King Arthur Baking references (84g/US cup unsweetened cocoa powder; 170g/US cup chocolate chips). Metric 250 mL cups scale proportionally.</text>
+</svg>

@@ -1,5 +1,5 @@
 export interface CupStandard {
-  id: 'us_customary' | 'us_legal' | 'metric';
+  id: 'us_customary' | 'us_legal' | 'metric' | 'rice_cooker';
   name: string;
   shortName: string;
   volumeMl: number;
@@ -30,6 +30,14 @@ export const CUP_STANDARDS: Record<string, CupStandard> = {
     shortName: 'Metric (250 mL)',
     volumeMl: 250.0,
     description: 'International & Commonwealth standard (Australia, NZ, UK, Canada).',
+    isDefault: false
+  },
+  rice_cooker: {
+    id: 'rice_cooker',
+    name: 'Rice Cooker Cup (180 mL)',
+    shortName: 'Rice Cooker (180 mL)',
+    volumeMl: 180.0,
+    description: 'Standard Japanese go rice cooker cup (180 mL, roughly ¾ US cup).',
     isDefault: false
   }
 };

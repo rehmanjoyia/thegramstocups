@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-labelledby="sl-title sl-desc">
+  <title id="sl-title">1 Level US Tablespoon (14.8 mL) of Salt, Baking Powder, Soda &amp; Yeast in Grams</title>
+  <desc id="sl-desc">Horizontal bar chart comparing 1 level US tablespoon weights: Table Salt (18g), Baking Soda (18g), Morton Kosher Salt (16g), Baking Powder (12g), Dry Yeast (9g), and Diamond Crystal Kosher Salt (8g).</desc>
+  <rect width="800" height="400" rx="12" fill="#FAF8F5" />
+
+  <text x="32" y="40" font-family="Georgia, serif" font-size="20.5" font-weight="700" fill="#1C1917">1 Level US Tablespoon Weighed in Grams</text>
+  <text x="32" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Fine table salt weighs more than twice as much per spoon as Diamond Crystal kosher salt</text>
+
+  <rect x="28" y="80" width="744" height="270" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+
+  <!-- Row 1: Table Salt (18g -> 324px at 18px/g) -->
+  <text x="232" y="122" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Table Salt (Fine)</text>
+  <rect x="245" y="107" width="324" height="22" rx="4" fill="#7C2D12" opacity="0.72" />
+  <text x="579" y="123" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">18g (6g / tsp)</text>
+
+  <!-- Row 2: Baking Soda (18g -> 324px) -->
+  <text x="232" y="162" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Baking Soda</text>
+  <rect x="245" y="147" width="324" height="22" rx="4" fill="#B45309" opacity="0.62" />
+  <text x="579" y="163" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">18g (6g / tsp)</text>
+
+  <!-- Row 3: Kosher Salt Morton (16g -> 288px) -->
+  <text x="232" y="202" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Kosher Salt (Morton)</text>
+  <rect x="245" y="187" width="288" height="22" rx="4" fill="#B45309" opacity="0.45" />
+  <text x="543" y="203" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">16g (5.3g / tsp)</text>
+
+  <!-- Row 4: Baking Powder (12g -> 216px) -->
+  <text x="232" y="242" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Baking Powder</text>
+  <rect x="245" y="227" width="216" height="22" rx="4" fill="#B45309" opacity="0.32" />
+  <text x="471" y="243" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">12g (4g / tsp)</text>
+
+  <!-- Row 5: Dry Yeast (9g -> 162px) -->
+  <text x="232" y="282" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#44403C">Instant / Active Dry Yeast</text>
+  <rect x="245" y="267" width="162" height="22" rx="4" fill="#A8A29E" opacity="0.55" />
+  <text x="417" y="283" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">9g (3g / tsp)</text>
+
+  <!-- Row 6: Diamond Crystal Kosher Salt Highlighted (8g -> 144px) -->
+  <text x="232" y="322" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#9A3412">Kosher Salt (Diamond Crystal)</text>
+  <rect x="245" y="307" width="144" height="22" rx="4" fill="#C2410C" opacity="0.88" />
+  <text x="399" y="323" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#9A3412">8g (2.7g / tsp) - Half of Morton</text>
+
+  <text x="32" y="378" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#78716C">King Arthur Baking baseline spoon weights (1 US tbsp = 3 US tsp). One standard &#188; oz dry yeast packet (2&#188; tsp) weighs 7g.</text>
+</svg>

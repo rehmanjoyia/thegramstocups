@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FAF8F5" />
   <title>Conversion Methodology: Sources, Formulas &amp; Rounding</title>
-  <meta name="description" content="See where our ingredient weights come from, how cup sizes affect conversions, and why rounded results are estimates. Learn how to report a conversion issue." />
+  <meta name="description" content="See where our ingredient weights come from, how US and Metric cup sizes work, how we handle conflicting charts, and the exact rounding rules behind every result." />
   <link rel="canonical" href="https://thegramstocups.com/methodology/" />
 
   <!-- Google tag (gtag.js) -->
@@ -24,7 +24,7 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fraunces-latin-wght-normal-ukD16Tqj.woff2">
 
-  <!-- Google Fonts: Fraunces, Playfair Display & Plus Jakarta Sans -->
+  <!-- DNS Prefetch for Analytics -->
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://www.google-analytics.com">
   <link rel="stylesheet" href="/src/styles/main.css" />
@@ -35,12 +35,55 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Article",
+      "@id": "https://thegramstocups.com/methodology/#article",
+      "headline": "How Our Grams-to-Cups Conversions Work",
+      "description": "See where our ingredient weights come from, how US and Metric cup sizes work, how we handle conflicting charts, and the exact rounding rules behind every result.",
+      "url": "https://thegramstocups.com/methodology/",
+      "image": "https://thegramstocups.com/og-image.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://thegramstocups.com/about/#person",
+        "name": "Noah Johnson",
+        "url": "https://thegramstocups.com/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://thegramstocups.com/#organization",
+        "name": "The Grams to Cups",
+        "url": "https://thegramstocups.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thegramstocups.com/logo.png",
+          "width": 2172,
+          "height": 724
+        }
+      },
+      "datePublished": "2026-09-29",
+      "dateModified": "2026-12-10",
+      "mainEntityOfPage": {
+        "@id": "https://thegramstocups.com/methodology/#webpage"
+      },
+      "inLanguage": "en"
+    },
+    {
       "@type": "WebPage",
       "@id": "https://thegramstocups.com/methodology/#webpage",
       "url": "https://thegramstocups.com/methodology/",
       "name": "Conversion Methodology: Sources, Formulas & Rounding",
-      "isPartOf": { "@id": "https://thegramstocups.com/#website" },
-      "description": "See where our ingredient weights come from, how cup sizes affect conversions, and why rounded results are estimates. Learn how to report a conversion issue."
+      "isPartOf": {
+        "@id": "https://thegramstocups.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thegramstocups.com/#organization"
+      },
+      "author": {
+        "@id": "https://thegramstocups.com/about/#person"
+      },
+      "description": "See where our ingredient weights come from, how US and Metric cup sizes work, how we handle conflicting charts, and the exact rounding rules behind every result.",
+      "datePublished": "2026-09-29",
+      "dateModified": "2026-12-10",
+      "inLanguage": "en"
     },
     {
       "@type": "BreadcrumbList",
@@ -68,14 +111,14 @@
   <meta property="og:site_name" content="The Grams to Cups" />
   <meta property="og:url" content="https://thegramstocups.com/methodology/" />
   <meta property="og:title" content="Conversion Methodology: Sources, Formulas &amp; Rounding" />
-  <meta property="og:description" content="See where our ingredient weights come from, how cup sizes affect conversions, and why rounded results are estimates. Learn how to report a conversion issue." />
+  <meta property="og:description" content="See where our ingredient weights come from, how US and Metric cup sizes work, how we handle conflicting charts, and the exact rounding rules behind every result." />
   <meta property="og:image" content="https://thegramstocups.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Conversion Methodology: Sources, Formulas &amp; Rounding" />
-  <meta name="twitter:description" content="See where our ingredient weights come from, how cup sizes affect conversions, and why rounded results are estimates. Learn how to report a conversion issue." />
+  <meta name="twitter:description" content="See where our ingredient weights come from, how US and Metric cup sizes work, how we handle conflicting charts, and the exact rounding rules behind every result." />
   <meta name="twitter:image" content="https://thegramstocups.com/og-image.png" />
 </head>
 <body>
@@ -122,6 +165,7 @@
               <li><a href="/grams-to-cups/honey/" class="dropdown-link" role="menuitem">Honey</a></li>
             </ul>
           </li>
+          <li class="nav-item"><a href="/guides/" class="nav-link">Guides</a></li>
           <li class="nav-item"><a href="/cup-sizes/" class="nav-link">Cup Sizes</a></li>
           <li class="nav-item"><a href="/grams-per-cup/" class="nav-link">Density Chart</a></li>
           <li class="nav-item"><a href="/methodology/" class="nav-link">Methodology</a></li>
@@ -180,6 +224,7 @@
         <div class="mobile-nav-group">
           <div class="mobile-nav-group-title">Guides &amp; Standards</div>
           <ul class="mobile-nav-list">
+            <li><a href="/guides/" class="mobile-nav-link">All Baking Guides</a></li>
             <li><a href="/cup-sizes/" class="mobile-nav-link">Cup Sizes</a></li>
             <li><a href="/grams-per-cup/" class="mobile-nav-link">Density Chart</a></li>
             <li><a href="/methodology/" class="mobile-nav-link">Methodology</a></li>
@@ -205,44 +250,42 @@
     <section class="hero-section">
       <h1 class="hero-title">How Our Grams-to-Cups Conversions Work</h1>
       <p class="hero-subhead hero-direct-answer">
-        Our converters use an ingredient's reference weight, your selected cup size, and a simple calculation to provide <strong>estimates for cooking and baking</strong>.
+        Every converter on this site pairs an ingredient's published cup weight with your chosen cup size to give you a clean <strong>kitchen estimate</strong>.
       </p>
       <p class="hero-instruction">
-        This page explains the primary sources, density assumptions and rounding rules behind the answers.
+        Here is where we get our food weights, how we scale US and Metric cups, and why we round numbers the way we do.
+      </p>
+      <p style="font-size:0.875rem; color:var(--text-muted, #78716C); margin-top:0.75rem;">
+        Reviewed by <a href="/about/">Noah Johnson</a> &middot; Last updated: <time datetime="2026-12-10">10 December 2026</time>
       </p>
     </section>
-
-    <!-- Pre-Reserved Ad Container -->
-    <div class="ad-slot-container" aria-label="Advertisement Slot">
-      <span>Advertisement</span>
-    </div>
 
     <!-- Section 1: Where the ingredient weights come from -->
     <section class="content-section">
       <h2 class="section-title">Where the ingredient weights come from</h2>
       <div class="prose">
         <p>
-          Published baking charts and manufacturer references provide useful starting points. For example, <a href="https://www.kingarthurbaking.com/learn/ingredient-weight-chart" target="_blank" rel="noopener noreferrer">King Arthur Baking's ingredient chart</a> lists all-purpose flour at 120g per cup and granulated white sugar at 198g per cup. Our butter reference uses the 227g-per-cup entry in the <a href="https://www.landolakes.com/kitchen-reference/measurements-abbreviations/" target="_blank" rel="noopener noreferrer">Land O'Lakes butter table</a>.
+          We pull our baseline weights from established baking test kitchens and government food guides instead of guessing. For example, <a href="https://www.kingarthurbaking.com/learn/ingredient-weight-chart" target="_blank" rel="noopener noreferrer">King Arthur Baking's ingredient chart</a> puts all-purpose flour at 120g per cup and white sugar at 198g per cup. Our butter figure comes from the <a href="https://www.landolakes.com/kitchen-reference/measurements-abbreviations/" target="_blank" rel="noopener noreferrer">Land O'Lakes butter table</a> at 227g per cup.
         </p>
         <p>
-          The ingredient description matters as much as the number. A reference for packed brown sugar should not be presented as a measurement of loosely filled sugar. Likewise, a dry-rice reference does not describe cooked rice.
+          For staples like water, plain and Greek yogurt, vegetable and coconut oil, and cooked rice, we pull figures from <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener noreferrer">USDA FoodData Central</a>. For uncooked white rice (185g), strained honey (339g), olive oil (216g), and whole milk (244g), we use the USDA's <a href="https://www.ars.usda.gov/ARSUserFiles/oc/np/NutritiveValueofFoods/NutritiveValueofFoods.pdf" target="_blank" rel="noopener noreferrer">Nutritive Value of Foods</a>.
         </p>
         <p>
-          Use our <a href="/grams-per-cup/">grams-per-cup reference table</a> to check the ingredient, preparation and source behind a conversion. A linked source supports the stated reference; it does not mean the source endorses this website.
+          The food's prep state matters just as much as its weight. Packed brown sugar doesn't match loose sugar, and dry rice doesn't weigh the same as cooked rice. Check our <a href="/grams-per-cup/">grams-per-cup table</a> to inspect the exact food state and source link behind every item. (Citing a source shows where our baseline came from; it doesn't mean that organization endorses this site.)
         </p>
       </div>
     </section>
 
     <!-- Section 2: Published values and calculated estimates -->
     <section class="content-section">
-      <h2 class="section-title">Published values and calculated estimates</h2>
+      <h2 class="section-title">Published weights vs. calculated results</h2>
       <div class="prose">
-        <p>There are two different kinds of numbers to keep in mind:</p>
+        <p>It helps to separate two kinds of numbers you'll see across the site:</p>
       </div>
 
       <div class="table-wrapper">
         <table class="data-table">
-  <caption class="sr-only">Published values and calculated estimates</caption>
+          <caption class="sr-only">Published values and calculated estimates</caption>
           <thead>
             <tr>
               <th scope="col">Number</th>
@@ -252,11 +295,11 @@
           <tbody>
             <tr>
               <td><strong>Published reference</strong></td>
-              <td>A weight or density reported by a named source for a particular ingredient</td>
+              <td>A cup weight or density reported directly by a named source for one food state</td>
             </tr>
             <tr>
               <td><strong>Calculated result</strong></td>
-              <td>A value obtained by applying our formula, cup-size convention and rounding to a reference</td>
+              <td>An answer worked out by applying our formula, cup-size scaling, and rounding rules</td>
             </tr>
           </tbody>
         </table>
@@ -264,19 +307,34 @@
 
       <div class="prose">
         <p>
-          For example, 120g per cup is our published flour reference. A result of 2.08 cups for 250g of flour is calculated from it. The result is not a separate kitchen test.
-        </p>
-        <p>
-          Our conversions are reference-based calculations. We do not claim that we independently weighed every ingredient or tested every recipe. If a value is derived from a density rather than a published cup weight, that distinction belongs with its reference.
+          Take all-purpose flour: 120g per cup is the published reference. When you enter 250g and see 2.08 cups, that number is pure arithmetic based on 120g. It isn't a new lab weigh-in we ran in a test kitchen.
         </p>
       </div>
     </section>
 
-    <!-- Section 3: The formulas we use -->
+    <!-- Section 3: How we handle conflicting sources -->
     <section class="content-section">
-      <h2 class="section-title">The formulas we use</h2>
+      <h2 class="section-title">How we handle conflicting sources</h2>
       <div class="prose">
-        <p>For an ingredient with a known grams-per-cup reference:</p>
+        <p>
+          Trusted baking charts don't always agree on the exact gram weight of a cup. Two good sources can differ because of brand density, grain size, or how a single tablespoon was rounded.
+        </p>
+        <ul>
+          <li><strong>Rolled oats (89g vs. 113g):</strong> King Arthur lists generic old-fashioned oats at 89g per cup, while their own branded rolled oats are listed separately at 113g per cup. We adopt 89g as our baseline and note the 113g entry right on the oats record.</li>
+          <li><strong>Honey (339g vs. 336g):</strong> USDA Home and Garden Bulletin 72 lists 1 cup of honey at 339g and 1 tablespoon at 21g. Multiplying 21g by 16 gives 336g, not 339g, because the tablespoon entry was rounded to the nearest whole gram. We keep 339g as the direct cup baseline.</li>
+          <li><strong>Butter (227g vs. 226g):</strong> Two US sticks of butter equal half a pound, or about 226.8g. Land O'Lakes rounds that to 227g per cup (113.5g per stick), while some other charts truncate to 226g.</li>
+        </ul>
+        <p>
+          Our rule is simple: pick one primary Tier 1 or Tier 2 baseline per ingredient, store it in one central dataset, and tell you openly when another reputable chart uses a slightly different figure.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 4: The formulas we use -->
+    <section class="content-section">
+      <h2 class="section-title">The formulas behind every calculation</h2>
+      <div class="prose">
+        <p>Once an ingredient has a cup weight, the basic conversion is straightforward:</p>
 
         <div class="formula-box">
           <div class="formula-highlight">Cups = grams &divide; grams per cup</div>
@@ -284,10 +342,10 @@
         </div>
 
         <p>
-          Using the US flour reference, 250g &divide; 120g per cup gives 2.0833&hellip; cups. In the reverse direction, 1.5 cups &times; 120g per cup gives 180g.
+          Using our 120g flour baseline, 250g &divide; 120g gives 2.0833&hellip; cups. Going the other way, 1.5 cups &times; 120g gives 180g.
         </p>
         <p>
-          If a source instead gives density in grams per milliliter, first calculate the cup weight:
+          If a scientific source lists density in grams per milliliter (g/mL) instead of a cup weight, we multiply by the cup's milliliter volume first:
         </p>
 
         <div class="formula-box">
@@ -295,24 +353,21 @@
         </div>
 
         <p>
-          Grams per cup and grams per milliliter are different units. A cup weight should not be multiplied by cup volume a second time.
-        </p>
-        <p>
-          Try the <a href="/">grams-to-cups converter</a> or the <a href="/cups-to-grams/">cups-to-grams converter</a> with your ingredient selected.
+          You can test both directions right away on our <a href="/">grams-to-cups converter</a> or <a href="/cups-to-grams/">cups-to-grams converter</a>.
         </p>
       </div>
     </section>
 
-    <!-- Section 4: How we handle different cup sizes -->
+    <!-- Section 5: How we handle different cup sizes -->
     <section class="content-section">
-      <h2 class="section-title">How we handle different cup sizes</h2>
+      <h2 class="section-title">How we scale US and Metric cup sizes</h2>
       <div class="prose">
-        <p>The converter offers three settings:</p>
+        <p>Different countries and appliances use different measuring cups, so the calculator lets you switch between four standards:</p>
       </div>
 
       <div class="table-wrapper">
         <table class="data-table">
-  <caption class="sr-only">Published values and calculated estimates</caption>
+          <caption class="sr-only">Supported cup standards and milliliter volumes</caption>
           <thead>
             <tr>
               <th scope="col">Setting</th>
@@ -320,6 +375,10 @@
             </tr>
           </thead>
           <tbody>
+            <tr>
+              <td><strong>Rice Cooker (Go)</strong></td>
+              <td class="text-right">180mL</td>
+            </tr>
             <tr>
               <td><strong>US Customary</strong></td>
               <td class="text-right">236.588mL</td>
@@ -338,13 +397,10 @@
 
       <div class="prose">
         <p>
-          <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" target="_blank" rel="noopener noreferrer">NIST lists the US cup at approximately 236.588mL</a>. The <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-guidelines-determining-metric-equivalents-household-measures" target="_blank" rel="noopener noreferrer">FDA uses 240mL for a cup in US nutrition labeling</a>. &ldquo;US Legal&rdquo; here identifies that setting; it does not mean every US recipe uses it.
+          <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" target="_blank" rel="noopener noreferrer">NIST sets the US Customary cup at roughly 236.588 mL</a>, while the <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-guidelines-determining-metric-equivalents-household-measures" target="_blank" rel="noopener noreferrer">FDA uses 240 mL for US nutrition labels</a> (we call that "US Legal"). Australia, New Zealand, Canada, and many metric cookbooks use a 250 mL Metric cup, and Japanese or Asian rice cookers use a 180 mL cup (<em>go</em>).
         </p>
         <p>
-          For the cup-weight references adopted on this site, our baseline is the US Customary setting. Assigning a published culinary cup weight to that precise volume is <strong>our calculation convention</strong>. It is not a claim that the publisher measured the ingredient in a 236.588mL vessel.
-        </p>
-        <p>
-          We adjust the reference in proportion to the selected volume:
+          Because our US source weights align with a US Customary cup, that's our starting baseline. When you pick Rice Cooker, US Legal, or Metric, we scale the cup weight in proportion to the cup's volume:
         </p>
 
         <div class="formula-box">
@@ -352,78 +408,67 @@
         </div>
 
         <p>
-          For flour, 120 &times; 250 &divide; 236.588 gives about 126.8g per metric cup. This assumes the same ingredient and filling method. It is a proportional estimate, not a separately measured metric-cup weight.
+          For flour, 120 &times; 250 &divide; 236.588 works out to about 126.8g per metric cup. That assumes the same sifted or spooned state, scaled by volume. You can compare all four standards (plus spoon sizes) on our <a href="/cup-sizes/">cup-size guide</a>.
+        </p>
+      </div>
+      <figure class="editorial-figure">
+        <img src="/images/diagrams/cup-sizes-comparison.svg" alt="Visual comparison of 180 mL Rice Cooker, 236.6 mL US Customary, 240 mL US Legal, and 250 mL Metric measuring cups" width="800" height="400" loading="lazy" decoding="async" />
+        <figcaption class="editorial-figcaption">How our converter scales baseline US weights proportionally across 180 mL, 236.6 mL, 240 mL, and 250 mL cups.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Section 6: How results are rounded -->
+    <section class="content-section">
+      <h2 class="section-title">How we round numbers and kitchen spoons</h2>
+      <div class="prose">
+        <p>
+          We keep full math precision inside the calculator until the final display step. That way, an intermediate rounding step doesn't throw off your total.
         </p>
         <p>
-          Choose the standard your recipe specifies. Our <a href="/cup-sizes/">cup-size guide</a> explains the settings in more detail.
+          Cup answers show up to two decimal places (so 2.0833&hellip; becomes <strong>2.08 cups</strong>), and gram answers show up to one decimal place. We round halfway values up and drop extra trailing zeros so 1.50 displays cleanly as <strong>1.5</strong>.
+        </p>
+        <p>
+          Tiny positive amounts don't falsely drop to zero either. Anything above zero and under 0.01 cups shows as <strong>&lt;0.01 cup</strong>, and tiny weights under 0.05g show as <strong>&lt;0.1g</strong>.
+        </p>
+
+        <h3>Cups, tablespoons, and teaspoons</h3>
+        <p>
+          Below the decimal number, you'll see a practical breakdown like <em>&frac34; cup + 1 tbsp + 1 tsp</em>. Treat that as a handy kitchen shortcut rather than a lab measurement.
+        </p>
+        <p>
+          It rounds to the nearest quarter teaspoon using US Customary spoons on the US Customary setting, and 15 mL tablespoons with 5 mL teaspoons on US Legal and Metric. Keep in mind that Australian tablespoons hold 20 mL, so don't mix spoon sets. For tiny amounts under a quarter teaspoon, grab a digital scale instead of guessing.
         </p>
       </div>
     </section>
 
-    <!-- Section 5: How results are rounded -->
+    <!-- Section 7: Why your kitchen cup might differ -->
     <section class="content-section">
-      <h2 class="section-title">How results are rounded</h2>
+      <h2 class="section-title">Why your kitchen cup might weigh more or less</h2>
       <div class="prose">
         <p>
-          Calculations retain full mathematical precision until the answer is displayed. Across our calculators and conversion tables, cup results display up to two decimal places, while gram results display up to one decimal place. Standard conventional rounding is applied (halfway values round up), and unnecessary trailing zeros are omitted for clarity.
+          No conversion chart can control how you fill a measuring cup at home. Scooping straight out of a flour bag packs extra flour into the bottom, which is why we wrote a separate <a href="/how-to-measure-flour/">guide to measuring flour</a>.
         </p>
         <p>
-          For example, 250g of flour produces 2.0833&hellip; cups before rounding. That displays consistently as <strong>2.08 cups</strong> in both the calculator and our reference tables.
-        </p>
-        <p>
-          Very small positive results are handled through defined minimum display thresholds rather than rounding falsely to zero. Any positive volume below 0.01 cup displays as <strong>&lt;0.01 cup</strong>, and any positive gram weight below 0.05g displays as <strong>&lt;0.1g</strong>. Exact numerical zero displays as <strong>0</strong>.
-        </p>
-        <p>
-          Rounding can also explain differences between references. A rounded half-cup weight, doubled, may differ from a full-cup weight rounded separately. We use the declared full-cup baseline consistently rather than switching between rounded values.
-        </p>
-        <p>
-          Extra decimal places describe the arithmetic; they do not guarantee that a cup filled in your kitchen matches the reference that closely.
-        </p>
-
-        <h3>Cups and spoon approximations</h3>
-        <p>
-          When a result includes a practical cup-and-spoon measure, that is a further approximation. The decimal cup result remains the main calculation.
-        </p>
-        <p>
-          Our spoon output uses US Customary spoons with the US Customary setting, and 15mL tablespoons with 5mL teaspoons for the US Legal and Metric settings. It does not represent a 20mL Australian tablespoon. Check the displayed spoon standard before using your utensils.
-        </p>
-        <p>
-          Practical measures round to the nearest quarter teaspoon under the displayed standard. Very small positive results are labelled as less than a quarter teaspoon instead of being shown as zero. These small portions can be difficult to measure reliably; use a scale when the recipe requires a precise weight.
+          Before blaming a calculator, check three quick details: Is the food packed or loose? Is it dry or cooked? Are your cups 236.6 mL or 250 mL? And if your recipe already lists grams, stick with those grams on a scale whenever you can.
         </p>
       </div>
     </section>
 
-    <!-- Section 6: Why your measured amount may differ -->
+    <!-- Section 8: Report a conversion issue -->
     <section class="content-section">
-      <h2 class="section-title">Why your measured amount may differ</h2>
+      <h2 class="section-title">Spotted an issue or want to check a source?</h2>
       <div class="prose">
         <p>
-          A reference cannot account for every product or filling method. Flour packed into a cup may weigh more than flour spooned in gently. For consistent technique, see our <a href="/how-to-measure-flour/">guide to measuring flour</a>.
-        </p>
-        <p>
-          Check that your ingredient matches the reference: packed or loose, sifted or unsifted, dry or cooked, standard or whipped. Also check the cup size before comparing two converters.
-        </p>
-        <p>
-          If your recipe includes its own weight equivalent, follow that reference. Converting measurements does not establish whether one ingredient can replace another, or guarantee that a recipe will turn out as intended.
-        </p>
-      </div>
-    </section>
-
-    <!-- Section 7: Report a conversion issue -->
-    <section class="content-section">
-      <h2 class="section-title">Report a conversion issue</h2>
-      <div class="prose">
-        <p>
-          If an answer looks wrong, use our <a href="/contact/">contact page</a> and include:
+          If something looks off, send us a quick note on the <a href="/contact/">contact page</a>. Tell us:
         </p>
         <ul>
-          <li>The page and ingredient you used.</li>
-          <li>The amount, conversion direction and cup setting.</li>
-          <li>The result you received and the result you expected.</li>
-          <li>A source link or screenshot, if available.</li>
+          <li>Which page and ingredient you used.</li>
+          <li>The amount, direction, and cup setting.</li>
+          <li>What answer you saw and what you expected.</li>
+          <li>A link to the recipe or source chart, if you have one.</li>
         </ul>
         <p>
-          These details help distinguish a calculation error from a different ingredient reference. You can also read <a href="/about/">about this website</a>.
+          That helps us spot whether we're looking at a math bug or simply a different brand density. You can also learn who's behind the site on our <a href="/about/">about page</a>.
         </p>
       </div>
     </section>
@@ -463,6 +508,7 @@
         <div>
           <h3 class="footer-title">Reference Tools</h3>
           <ul class="footer-links">
+            <li><a href="/guides/">Baking &amp; Measurement Guides</a></li>
             <li><a href="/cups-to-grams/">Cups to Grams Converter</a></li>
             <li><a href="/50-grams-to-cups/">50 Grams to Cups Matrix</a></li>
             <li><a href="/100-grams-to-cups/">100 Grams to Cups Matrix</a></li>
