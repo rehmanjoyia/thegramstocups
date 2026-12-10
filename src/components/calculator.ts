@@ -794,7 +794,7 @@ export class CalculatorComponent {
         if (!rows.length) return;
 
         const lines = [
-          `The Grams to Cups — Recipe List (${this.recipeScale}x, ${cupStandard.shortName})`,
+          `TheGramstoCups — Recipe List (${this.recipeScale}x, ${cupStandard.shortName})`,
           ...rows.map((r) => `- ${r.ingredient.name}: ${r.gramsFormatted} = ${r.cupsFormatted} (${r.practicalMeasure})`)
         ];
         const text = lines.join('\n');

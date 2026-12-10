@@ -290,10 +290,22 @@ a:focus-visible {
 
 /* 2-column grid for Popular Ingredients */
 .dropdown-menu-grid {
-  min-width: 320px;
+  min-width: 360px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.25rem;
+}
+
+.dropdown-menu-footer {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+}
+
+.dropdown-link-all {
+  color: var(--brand-terracotta);
+  font-weight: 600;
 }
 
 .dropdown-link {
@@ -1491,7 +1503,15 @@ details.faq-item[open] .faq-answer {
 }
 
 .contact-trust-icon {
-  font-size: 1.375rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: #FFF7ED;
+  border: 1px solid #FDBA74;
+  color: var(--brand-terracotta);
   line-height: 1;
   flex-shrink: 0;
   margin-top: 0.125rem;
@@ -1869,6 +1889,81 @@ details.faq-item[open] .faq-answer {
 
 .printable-footer-tag {
   display: none;
+}
+
+/* Author Bio Card (About Page Portrait & Bio) */
+.author-bio-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin: 1rem 0 1.75rem 0;
+  box-shadow: var(--shadow-subtle);
+}
+
+.author-avatar-wrap {
+  flex: 0 0 auto;
+  padding: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FDBA74, var(--brand-terracotta));
+  box-shadow: var(--shadow-card);
+}
+
+.author-avatar {
+  display: block;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 3px solid #FFFFFF;
+}
+
+.author-bio-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.author-bio-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-ink);
+  margin-top: 0 !important;
+  margin-bottom: 0.15rem !important;
+}
+
+.author-bio-role {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--brand-terracotta);
+  margin-bottom: 0.75rem !important;
+}
+
+.author-bio-body p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .author-bio-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.25rem;
+    gap: 1.125rem;
+  }
+
+  .author-avatar {
+    width: 124px;
+    height: 124px;
+  }
+
+  .author-bio-body p {
+    text-align: left;
+  }
 }
 
 /* Native Print Stylesheet */
