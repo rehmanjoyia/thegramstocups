@@ -2100,3 +2100,89 @@ details.faq-item[open] .faq-answer {
   }
 }
 
+/* ==========================================================================
+   Chart Embed Section (/conversion-chart/)
+   ========================================================================== */
+
+.embed-chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-top: 1.25rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.embed-chart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.embed-preview-img {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-subtle);
+}
+
+.embed-chart-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.embed-actions-row {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.embed-code-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-ink);
+  margin-bottom: 0.4rem;
+}
+
+.embed-code-textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.85rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-ink);
+  background: var(--bg-section-alt);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  resize: vertical;
+  cursor: pointer;
+}
+
+.embed-code-textarea:focus {
+  outline: 2px solid var(--brand-terracotta);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .embed-chart-card {
+    padding: 1.15rem;
+  }
+
+  .embed-chart-layout {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .embed-preview-img {
+    max-width: 340px;
+  }
+}
+
+
