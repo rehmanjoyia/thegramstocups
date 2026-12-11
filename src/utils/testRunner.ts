@@ -1,6 +1,15 @@
 import { INGREDIENTS, getIngredientById, searchIngredients } from '../data/ingredients.ts';
 import { CUP_STANDARDS } from '../data/cupStandards.ts';
-import { convertGramsToCups, convertCupsToGrams, compareAcrossCupStandards, scaleRecipeItem, formatCupDecimal, formatGramDecimal } from './converter.ts';
+import { convertGramsToCups, convertCupsToGrams, compareAcrossCupStandards, scaleRecipeItem, formatCupDecimal, formatGramDecimal, formatOunces, formatMilliliters } from './converter.ts';
+import { SAMPLE_RECIPE, matchRecipeIngredient, parseAmountValue, parseRecipeText } from './recipeParser.ts';
+import {
+  ROUND_TO_SQUARE_RATIO,
+  calculatePanAreaSqIn,
+  calculatePanConversion,
+  formatAreaCm2,
+  formatAreaSqIn,
+  getPanPresetById
+} from './cakeTin.ts';
 
 function runTests() {
   console.log('--- STARTING CONVERSION ENGINE UNIT TESTS ---\n');
@@ -225,6 +234,116 @@ function runTests() {
   );
   assert(scaledRice3x.gramsFormatted === '422.3g', 'scaleRecipeItem 1 rice cooker cup rice x3 = 422.3g');
   assert(scaledRice3x.cupsFormatted === '3 cups', 'scaleRecipeItem 1 rice cooker cup rice x3 = 3 cups');
+
+  // --- Step 19 Ounce & Milliliter Helper Tests ---
+  // Test 35: formatOunces and formatMilliliters on 250g flour (US Customary)
+  const flour250 = convertGramsToCups(250, flour, CUP_STANDARDS.us_customary);
+  assert(flour250.decimalCupsFormatted === '2.08', '250g flour = 2.08 US cups');
+  assert(flour250.ouncesFormatted === '8.8 oz', `250g flour ouncesFormatted = 8.8 oz (actual: ${flour250.ouncesFormatted})`);
+  assert(flour250.millilitersFormatted === '493 mL', `250g flour millilitersFormatted = 493 mL (actual: ${flour250.millilitersFormatted})`);
+
+  // Test 36: Metric 1 cup = 250 mL & Rice Cooker 1 cup = 180 mL; zero values clean
+  assert(formatMilliliters(1, CUP_STANDARDS.metric) === '250 mL', '1 Metric cup = 250 mL');
+  assert(formatMilliliters(1, CUP_STANDARDS.rice_cooker) === '180 mL', '1 Rice Cooker cup = 180 mL');
+  assert(formatOunces(0) === '0 oz', '0g formats to "0 oz"');
+  assert(formatMilliliters(0, CUP_STANDARDS.us_customary) === '0 mL', '0 cups formats to "0 mL"');
+
+  // Test 37: Flour 300g preserves clean no-trailing-zero policy ("2.5")
+  const flour300 = convertGramsToCups(300, flour, CUP_STANDARDS.us_customary);
+  assert(flour300.decimalCupsFormatted === '2.5', '300g flour removes unnecessary trailing zero to "2.5"');
+
+  // --- Step 22 Recipe Parser Engine Tests ---
+  // Test 38: Sample 6-line recipe acceptance check at US Customary
+  const parsedSample = parseRecipeText(SAMPLE_RECIPE, CUP_STANDARDS.us_customary);
+  assert(parsedSample.matchedCount === 6 && parsedSample.unmatchedCount === 0, 'Sample 6-line recipe matches all 6 lines');
+  assert(
+    Boolean(
+      parsedSample.lines[0].convertedDisplay?.startsWith('2.08 US cups') &&
+        parsedSample.lines[0].convertedDisplay?.includes('2 cups + 1 tbsp + 1 tsp')
+    ),
+    `250g flour -> 2.08 US cups + spoon breakdown (actual: ${parsedSample.lines[0].convertedDisplay})`
+  );
+  assert(Boolean(parsedSample.lines[1].convertedDisplay?.startsWith('1.01 US cups')), `200g sugar -> 1.01 US cups (actual: ${parsedSample.lines[1].convertedDisplay})`);
+  assert(Boolean(parsedSample.lines[2].convertedDisplay?.startsWith('113.5g')), `1/2 cup butter -> 113.5g (actual: ${parsedSample.lines[2].convertedDisplay})`);
+  assert(parsedSample.lines[3].convertedDisplay === '27g', `2 tbsp olive oil -> 27g (actual: ${parsedSample.lines[3].convertedDisplay})`);
+  assert(parsedSample.lines[4].convertedDisplay === '4g', `1 tsp baking powder -> 4g (actual: ${parsedSample.lines[4].convertedDisplay})`);
+  assert(Boolean(parsedSample.lines[5].convertedDisplay?.startsWith('0.59 US cups')), `100g chocolate chips -> 0.59 US cups (actual: ${parsedSample.lines[5].convertedDisplay})`);
+
+  // Test 39: Mixed & Unicode fraction parsing
+  assert(parseAmountValue('1 1/2') === 1.5, 'parseAmountValue("1 1/2") === 1.5');
+  assert(parseAmountValue('1½') === 1.5, 'parseAmountValue("1½") === 1.5');
+  const mixedParsed = parseRecipeText('1 1/2 cups granulated sugar\n½ cup butter', CUP_STANDARDS.us_customary);
+  assert(mixedParsed.lines[0].convertedDisplay === '297g', '1 1/2 cups granulated sugar -> 297g');
+  assert(Boolean(mixedParsed.lines[1].convertedDisplay?.startsWith('113.5g')), 'Unicode ½ cup butter -> 113.5g');
+
+  // Test 40: Ranges & Passthrough lines
+  const rangeParsed = parseRecipeText('For the cake:\n200-250g all-purpose flour\na pinch of salt\n2 large eggs', CUP_STANDARDS.us_customary);
+  assert(rangeParsed.lines[0].status === 'passthrough', 'Section heading stays passthrough');
+  assert(
+    rangeParsed.lines[1].status === 'matched' &&
+      rangeParsed.lines[1].convertedDisplay === '1.67–2.08 US cups',
+    `200-250g flour range converts both ends (actual: ${rangeParsed.lines[1].convertedDisplay})`
+  );
+  assert(rangeParsed.lines[2].status === 'passthrough', '"a pinch of salt" stays passthrough');
+  assert(rangeParsed.lines[3].status === 'passthrough', '"2 large eggs" stays passthrough');
+
+  // Test 41: Cup standard switching (Metric 250 mL & Rice Cooker 180 mL)
+  const metricParsed = parseRecipeText('250g flour\n1 cup flour', CUP_STANDARDS.metric);
+  assert(Boolean(metricParsed.lines[0].convertedDisplay?.startsWith('1.97 Metric cups')), `250g flour Metric = 1.97 Metric cups (actual: ${metricParsed.lines[0].convertedDisplay})`);
+  assert(metricParsed.lines[1].convertedDisplay === '126.8g', `1 Metric cup flour = 126.8g (actual: ${metricParsed.lines[1].convertedDisplay})`);
+  const riceParsed = parseRecipeText('1 cup raw white rice', CUP_STANDARDS.rice_cooker);
+  assert(riceParsed.lines[0].convertedDisplay === '140.8g', `1 Rice Cooker cup raw white rice = 140.8g (actual: ${riceParsed.lines[0].convertedDisplay})`);
+
+  // Test 42: Overlap disambiguation (longest specific match first)
+  assert(matchRecipeIngredient('light brown sugar, packed')?.id === 'brown-sugar', 'light brown sugar matches brown-sugar');
+  assert(matchRecipeIngredient('creamy peanut butter')?.id === 'peanut-butter', 'peanut butter beats butter');
+  assert(matchRecipeIngredient('blanched almond flour')?.id === 'almond-flour', 'almond flour beats flour');
+  assert(matchRecipeIngredient('cultured buttermilk')?.id === 'buttermilk', 'buttermilk beats butter/milk');
+  assert(matchRecipeIngredient("confectioners' sugar, sifted")?.id === 'powdered-sugar', "confectioners' sugar matches powdered-sugar");
+  assert(matchRecipeIngredient('caster sugar')?.id === 'caster-sugar', 'caster sugar matches caster-sugar');
+
+  // Test 43: Unmatched line detection & manual override resolution
+  const unmatchedRes = parseRecipeText('100g mystery baking dust', CUP_STANDARDS.us_customary);
+  assert(unmatchedRes.unmatchedCount === 1 && unmatchedRes.lines[0].status === 'unmatched', 'Unmatched ingredient flagged rather than dropped');
+  const resolvedRes = parseRecipeText('100g mystery baking dust', CUP_STANDARDS.us_customary, { 0: 'cocoa-powder' });
+  assert(
+    resolvedRes.unmatchedCount === 0 &&
+      resolvedRes.matchedCount === 1 &&
+      Boolean(resolvedRes.lines[0].convertedDisplay?.startsWith('1.19 US cups')),
+    `Manual override resolves unmatched line cleanly (actual: ${resolvedRes.lines[0].convertedDisplay})`
+  );
+
+  // --- Step 23 Cake Tin & Pan Geometry Tests ---
+  const round8 = getPanPresetById('round-8');
+  const round9 = getPanPresetById('round-9');
+  const square8 = getPanPresetById('square-8');
+  const rect9x13 = getPanPresetById('rect-9x13');
+
+  const r8Area = calculatePanAreaSqIn(round8.shape, round8.dimAIn, round8.dimBIn);
+  const r9Area = calculatePanAreaSqIn(round9.shape, round9.dimAIn, round9.dimBIn);
+  const s8Area = calculatePanAreaSqIn(square8.shape, square8.dimAIn, square8.dimBIn);
+  const rectArea = calculatePanAreaSqIn(rect9x13.shape, rect9x13.dimAIn, rect9x13.dimBIn);
+
+  assert(formatAreaSqIn(r8Area) === '50.3' && formatAreaCm2(r8Area) === 324, `8" round area = 50.3 sq in / 324 cm2`);
+  assert(formatAreaSqIn(r9Area) === '63.6' && formatAreaCm2(r9Area) === 410, `9" round area = 63.6 sq in / 410 cm2`);
+  assert(formatAreaSqIn(s8Area) === '64.0' && formatAreaCm2(s8Area) === 413, `8" square area = 64.0 sq in / 413 cm2`);
+  assert(formatAreaSqIn(rectArea) === '117.0', `9x13" rectangle area = 117.0 sq in`);
+
+  const r8ToR9 = calculatePanConversion(round8, round9, { sampleGrams: 250 });
+  assert(r8ToR9.multiplierFormatted === '1.27' && r8ToR9.mode === 'area', `8" -> 9" round multiplier = 1.27 (area mode)`);
+  assert(r8ToR9.workedGrams === 318, `250g * 1.27 = 318g (actual: ${r8ToR9.workedGrams})`);
+
+  const r9ToR8 = calculatePanConversion(round9, round8);
+  assert(r9ToR8.multiplierFormatted === '0.79', `9" -> 8" round multiplier = 0.79 (actual: ${r9ToR8.multiplierFormatted})`);
+
+  const r8ToS8 = calculatePanConversion(round8, square8);
+  assert(r8ToS8.multiplierFormatted === '1.27' && ROUND_TO_SQUARE_RATIO.toFixed(3) === '1.273', '8" round -> 8" square = 1.27 (4/pi = 1.273)');
+
+  const r8ToRect = calculatePanConversion(round8, rect9x13);
+  assert(r8ToRect.multiplierFormatted === '2.33', `8" round -> 9x13" rectangle = 2.33 (actual: ${r8ToRect.multiplierFormatted})`);
+
+  const depthOverride = calculatePanConversion(round8, round8, { recipeDepthIn: 2, yourDepthIn: 3 });
+  assert(depthOverride.multiplierFormatted === '1.50' && depthOverride.mode === 'volume', 'Depth change 2" -> 3" switches to volume mode (1.50)');
 
   console.log(`\n--- TESTS COMPLETED: ${passed}/${total} PASSED ---`);
   if (passed !== total) {

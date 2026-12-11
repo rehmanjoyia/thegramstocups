@@ -14,6 +14,8 @@ import {
   convertGramsToCups,
   formatCupDecimal,
   formatGramDecimal,
+  formatMilliliters,
+  formatOunces,
   scaleRecipeItem
 } from '../utils/converter.ts';
 
@@ -65,6 +67,21 @@ const SHORT_CUP_LABELS: Record<string, { title: string; volume: string }> = {
 const RECIPE_SCALES = [0.5, 1, 1.5, 2, 3];
 const MAX_RECIPE_ITEMS = 25;
 
+const FLOUR_CHIP_LABELS: Record<string, string> = {
+  flour: 'All-Purpose',
+  'bread-flour': 'Bread',
+  'cake-flour': 'Cake',
+  'whole-wheat-flour': 'Whole Wheat',
+  'self-rising-flour': 'Self-Rising',
+  'almond-flour': 'Almond',
+  'coconut-flour': 'Coconut',
+  'oat-flour': 'Oat',
+  'rice-flour': 'White Rice',
+  'rye-flour': 'Rye',
+  'semolina-flour': 'Semolina',
+  cornstarch: 'Cornstarch'
+};
+
 function escapeHtml(raw: string): string {
   return raw
     .replace(/&/g, '&amp;')
@@ -74,20 +91,44 @@ function escapeHtml(raw: string): string {
     .replace(/'/g, '&#39;');
 }
 
-function buildIngredientOptionsHTML(
+function buildComboboxListHTML(
   filtered: Ingredient[],
   selectedId: string,
   hasSearchQuery: boolean
-): string {
+): { html: string; orderedIds: string[] } {
   if (filtered.length === 0) {
-    return '<option value="" disabled selected>No matching ingredients — clear search to see all</option>';
+    return {
+      html: '<li class="ing-combo-empty" role="presentation">No matching ingredients &mdash; clear filter to see all 64</li>',
+      orderedIds: []
+    };
   }
 
-  const renderOption = (ing: Ingredient): string =>
-    `<option value="${ing.id}" ${ing.id === selectedId ? 'selected' : ''}>${escapeHtml(ing.name)} (${escapeHtml(ing.state)})</option>`;
+  const orderedIds: string[] = [];
+  const renderOption = (ing: Ingredient): string => {
+    orderedIds.push(ing.id);
+    const isSel = ing.id === selectedId;
+    return `
+      <li
+        id="ing-opt-${ing.id}"
+        role="option"
+        class="ing-combo-option ${isSel ? 'is-selected' : ''}"
+        data-ingredient-id="${ing.id}"
+        aria-selected="${isSel}"
+      >
+        <div class="ing-opt-copy">
+          <span class="ing-opt-main">${escapeHtml(ing.name)}</span>
+          <span class="ing-opt-state">${escapeHtml(ing.state)}</span>
+        </div>
+        <span class="ing-opt-density">${ing.gramsPerReferenceCup}g/cup</span>
+      </li>
+    `;
+  };
 
   if (hasSearchQuery) {
-    return filtered.map(renderOption).join('');
+    return {
+      html: filtered.map(renderOption).join(''),
+      orderedIds
+    };
   }
 
   const popular = filtered.filter((ing) => CORE_STAPLE_IDS.has(ing.id));
@@ -95,19 +136,24 @@ function buildIngredientOptionsHTML(
 
   const groups: string[] = [];
   if (popular.length > 0) {
-    groups.push(`<optgroup label="Popular Baking Staples">${popular.map(renderOption).join('')}</optgroup>`);
+    groups.push(
+      `<li role="presentation" class="ing-combo-group-label">Popular Baking Staples</li>${popular.map(renderOption).join('')}`
+    );
   }
 
   for (const cat of CATEGORY_ORDER) {
     const items = remaining.filter((ing) => ing.category === cat);
     if (items.length > 0) {
       groups.push(
-        `<optgroup label="${escapeHtml(INGREDIENT_CATEGORY_LABELS[cat])}">${items.map(renderOption).join('')}</optgroup>`
+        `<li role="presentation" class="ing-combo-group-label">${escapeHtml(INGREDIENT_CATEGORY_LABELS[cat])}</li>${items.map(renderOption).join('')}`
       );
     }
   }
 
-  return groups.join('');
+  return {
+    html: groups.join(''),
+    orderedIds
+  };
 }
 
 function parseInputValue(raw: string): { val: number | null; fraction?: string; display?: string } {
@@ -140,6 +186,11 @@ function parseInputValue(raw: string): { val: number | null; fraction?: string; 
 export class CalculatorComponent {
   private container: HTMLElement;
   private state: CalculatorState;
+  private presetChipCategory?: IngredientCategory;
+  private comboOpen = false;
+  private comboHighlightIndex = 0;
+  private orderedComboIds: string[] = [];
+  private docClickBound: (e: MouseEvent) => void;
   private recipeItems: RecipeBatchItem[] = [];
   private recipeScale = 1;
   private recipeCounter = 0;
@@ -152,6 +203,11 @@ export class CalculatorComponent {
       throw new Error(`Calculator container #${containerId} not found`);
     }
     this.container = el;
+
+    const rawChipCat = el.dataset.presetChips as IngredientCategory | undefined;
+    if (rawChipCat && rawChipCat in INGREDIENT_CATEGORY_LABELS) {
+      this.presetChipCategory = rawChipCat;
+    }
 
     const defaultDir = (el.dataset.direction as CalculatorState['direction']) || 'gramsToCups';
     const initialVal = el.dataset.value ? parseFloat(el.dataset.value) : (defaultDir === 'gramsToCups' ? 100 : 1);
@@ -167,6 +223,15 @@ export class CalculatorComponent {
       searchQuery: '',
       ...initialState
     };
+
+    this.docClickBound = (e: MouseEvent) => {
+      if (!this.comboOpen) return;
+      const comboWrap = this.container.querySelector('#calc-ing-combobox');
+      if (comboWrap && !comboWrap.contains(e.target as Node)) {
+        this.closeCombobox(false);
+      }
+    };
+    document.addEventListener('click', this.docClickBound);
 
     this.render();
   }
@@ -294,7 +359,7 @@ export class CalculatorComponent {
 
         if (this.state.showAlternate) {
           altHTML = `
-            <div class="provenance-line" style="margin-top:0.375rem; color:var(--brand-terracotta);">
+            <div class="provenance-line" style="margin-top:0.375rem; color:var(--brand-warm-dark);">
               <span class="provenance-label">Alternative Reference:</span> ${altSourceDisplay} (${result.alternateComparison.note}) &rarr; <strong>${formattedAltCups} ${altCupUnit}</strong>
             </div>
           `;
@@ -325,6 +390,10 @@ export class CalculatorComponent {
 
         <div class="practical-badge">
           <span>Approximately <strong>${result.practicalMeasure}</strong> <span class="spoon-standard-helper">(${spoonHelper})</span></span>
+        </div>
+
+        <div class="secondary-stats-row" aria-label="Weight in ounces and volume in milliliters">
+          <span>Equivalent: <strong>${result.ouncesFormatted}</strong> &middot; <strong>${result.millilitersFormatted}</strong></span>
         </div>
 
         ${butterBadge}
@@ -358,6 +427,8 @@ export class CalculatorComponent {
       const cupDisplay = this.state.displayValue
         ? `${this.state.displayValue} ${cupStandard.name}`
         : `${this.state.value} ${cupStandard.name}`;
+      const ouncesFormatted = formatOunces(rawGrams);
+      const millilitersFormatted = formatMilliliters(this.state.value, cupStandard);
 
       return `
         <div class="results-primary">
@@ -367,6 +438,10 @@ export class CalculatorComponent {
 
         <div class="practical-badge">
           <span>Calculation: <strong>${escapeHtml(cupDisplay)}</strong> of ${escapeHtml(ingredient.name)}</span>
+        </div>
+
+        <div class="secondary-stats-row" aria-label="Weight in ounces and volume in milliliters">
+          <span>Equivalent: <strong>${ouncesFormatted}</strong> &middot; <strong>${millilitersFormatted}</strong></span>
         </div>
 
         ${cupCompareHTML}
@@ -475,6 +550,37 @@ export class CalculatorComponent {
     `;
   }
 
+  private generatePresetChipsHTML(): string {
+    if (!this.presetChipCategory) return '';
+    const items = INGREDIENTS.filter((ing) => ing.category === this.presetChipCategory);
+    if (!items.length) return '';
+
+    return `
+      <div class="preset-chips-bar" role="group" aria-label="${escapeHtml(INGREDIENT_CATEGORY_LABELS[this.presetChipCategory])} quick presets">
+        <span class="preset-chips-label">Switch flour type:</span>
+        <div class="preset-chips-list">
+          ${items
+            .map((ing) => {
+              const active = ing.id === this.state.ingredientId;
+              const label =
+                this.presetChipCategory === 'flour' && FLOUR_CHIP_LABELS[ing.id]
+                  ? FLOUR_CHIP_LABELS[ing.id]
+                  : ing.name;
+              return `
+                <button
+                  type="button"
+                  class="preset-chip ${active ? 'active' : ''}"
+                  data-preset-id="${ing.id}"
+                  aria-pressed="${active}"
+                >${escapeHtml(label)}</button>
+              `;
+            })
+            .join('')}
+        </div>
+      </div>
+    `;
+  }
+
   private render(focusTargetId?: string) {
     const isGramsToCups = this.state.direction === 'gramsToCups';
     const inputLabel = isGramsToCups ? 'Weight in grams' : 'Volume in cups';
@@ -482,19 +588,27 @@ export class CalculatorComponent {
     const displayVal = this.state.displayValue ?? (this.state.value === null ? '' : String(this.state.value));
     const trimmedSearch = this.state.searchQuery.trim();
     const filteredIngredients = searchIngredients(trimmedSearch);
+    const activeIngredient = getIngredientById(this.state.ingredientId) || INGREDIENTS[0];
     const matchBadgeText = trimmedSearch
       ? `${filteredIngredients.length} ${filteredIngredients.length === 1 ? 'match' : 'matches'}`
       : `${INGREDIENTS.length} items`;
 
+    const comboListData = buildComboboxListHTML(filteredIngredients, this.state.ingredientId, Boolean(trimmedSearch));
+    this.orderedComboIds = comboListData.orderedIds;
+    this.comboOpen = false;
+    this.comboHighlightIndex = Math.max(0, this.orderedComboIds.indexOf(this.state.ingredientId));
+
     const fractionShortcutsHTML = !isGramsToCups ? `
       <div class="fraction-shortcuts" role="group" aria-label="Cup fraction shortcuts">
         <span class="fraction-shortcuts-label">Quick fractions:</span>
-        <button type="button" class="fraction-btn ${this.state.selectedFraction === '1/4' ? 'active' : ''}" data-fraction="1/4" data-value="0.25" data-label="¼" aria-label="One-quarter cup">&frac14;</button>
-        <button type="button" class="fraction-btn ${this.state.selectedFraction === '1/3' ? 'active' : ''}" data-fraction="1/3" data-value="${1/3}" data-label="⅓" aria-label="One-third cup">&#8531;</button>
-        <button type="button" class="fraction-btn ${this.state.selectedFraction === '1/2' ? 'active' : ''}" data-fraction="1/2" data-value="0.5" data-label="½" aria-label="One-half cup">&frac12;</button>
-        <button type="button" class="fraction-btn ${this.state.selectedFraction === '2/3' ? 'active' : ''}" data-fraction="2/3" data-value="${2/3}" data-label="⅔" aria-label="Two-thirds cup">&#8532;</button>
-        <button type="button" class="fraction-btn ${this.state.selectedFraction === '3/4' ? 'active' : ''}" data-fraction="3/4" data-value="0.75" data-label="¾" aria-label="Three-quarters cup">&frac34;</button>
-        <button type="button" class="fraction-btn ${this.state.selectedFraction === '1' ? 'active' : ''}" data-fraction="1" data-value="1" data-label="1" aria-label="One cup">1</button>
+        <div class="fraction-grid">
+          <button type="button" class="fraction-btn ${this.state.selectedFraction === '1/4' ? 'active' : ''}" data-fraction="1/4" data-value="0.25" data-label="¼" aria-label="One-quarter cup">&frac14;</button>
+          <button type="button" class="fraction-btn ${this.state.selectedFraction === '1/3' ? 'active' : ''}" data-fraction="1/3" data-value="${1/3}" data-label="⅓" aria-label="One-third cup">&#8531;</button>
+          <button type="button" class="fraction-btn ${this.state.selectedFraction === '1/2' ? 'active' : ''}" data-fraction="1/2" data-value="0.5" data-label="½" aria-label="One-half cup">&frac12;</button>
+          <button type="button" class="fraction-btn ${this.state.selectedFraction === '2/3' ? 'active' : ''}" data-fraction="2/3" data-value="${2/3}" data-label="⅔" aria-label="Two-thirds cup">&#8532;</button>
+          <button type="button" class="fraction-btn ${this.state.selectedFraction === '3/4' ? 'active' : ''}" data-fraction="3/4" data-value="0.75" data-label="¾" aria-label="Three-quarters cup">&frac34;</button>
+          <button type="button" class="fraction-btn ${this.state.selectedFraction === '1' ? 'active' : ''}" data-fraction="1" data-value="1" data-label="1" aria-label="One cup">1</button>
+        </div>
       </div>
     ` : '';
 
@@ -519,6 +633,8 @@ export class CalculatorComponent {
           </div>
         </fieldset>
 
+        ${this.generatePresetChipsHTML()}
+
         <div class="calculator-grid-inputs">
           <div class="form-group">
             <label class="form-label" for="calc-value-input">${inputLabel}</label>
@@ -538,23 +654,47 @@ export class CalculatorComponent {
 
           <div class="form-group">
             <div class="ingredient-label-row">
-              <label class="form-label" for="calc-ingredient-select">Ingredient</label>
+              <label class="form-label" for="calc-ingredient-trigger">Ingredient</label>
               <span class="ingredient-count-badge" id="ingredient-match-count">${matchBadgeText}</span>
             </div>
-            <div class="ingredient-search-wrap">
-              <input
-                type="search"
-                id="calc-ingredient-search"
-                class="form-input ingredient-search-input"
-                value="${escapeHtml(this.state.searchQuery)}"
-                placeholder="Search ${INGREDIENTS.length} ingredients (e.g. cocoa, yogurt, caster)..."
-                aria-label="Filter ingredients by name or alias"
-                autocomplete="off"
-              />
+            <div class="ing-combobox" id="calc-ing-combobox">
+              <button
+                type="button"
+                id="calc-ingredient-trigger"
+                class="ing-combo-trigger"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="ing-listbox"
+              >
+                <span class="ing-combo-trigger-text">
+                  <span class="ing-combo-trigger-name" id="ing-trigger-name">${escapeHtml(activeIngredient.name)}</span>
+                  <span class="ing-combo-trigger-state" id="ing-trigger-state">${escapeHtml(activeIngredient.state)}</span>
+                </span>
+                <svg class="ing-combo-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+
+              <div class="ing-combo-popover" id="ing-combo-popover" hidden>
+                <div class="ing-combo-search-row">
+                  <input
+                    type="text"
+                    id="calc-ingredient-search"
+                    class="form-input ing-combo-search-input"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="ing-listbox"
+                    aria-label="Filter ingredients by name or alias"
+                    value="${escapeHtml(this.state.searchQuery)}"
+                    placeholder="Filter ${INGREDIENTS.length} ingredients (e.g. cocoa, yogurt, caster)..."
+                    autocomplete="off"
+                  />
+                  <button type="button" id="ing-combo-clear" class="ing-combo-clear" aria-label="Clear filter" hidden>&times;</button>
+                </div>
+                <ul id="ing-listbox" class="ing-combo-listbox" role="listbox" aria-label="Ingredients">
+                  ${comboListData.html}
+                </ul>
+              </div>
             </div>
-            <select id="calc-ingredient-select" class="form-select">
-              ${buildIngredientOptionsHTML(filteredIngredients, this.state.ingredientId, Boolean(trimmedSearch))}
-            </select>
           </div>
         </div>
 
@@ -576,6 +716,128 @@ export class CalculatorComponent {
       if (elToFocus) {
         elToFocus.focus();
       }
+    }
+  }
+
+  private updateComboHighlight(scrollIntoView = true) {
+    const listbox = this.container.querySelector('#ing-listbox') as HTMLElement | null;
+    const ingSearch = this.container.querySelector('#calc-ingredient-search') as HTMLInputElement | null;
+    if (!listbox) return;
+
+    listbox.querySelectorAll('.ing-combo-option.is-highlighted').forEach((el) => el.classList.remove('is-highlighted'));
+
+    if (!this.orderedComboIds.length) {
+      ingSearch?.removeAttribute('aria-activedescendant');
+      return;
+    }
+
+    const bounded = Math.max(0, Math.min(this.comboHighlightIndex, this.orderedComboIds.length - 1));
+    this.comboHighlightIndex = bounded;
+    const targetId = this.orderedComboIds[bounded];
+    const optEl = listbox.querySelector(`#ing-opt-${CSS.escape(targetId)}`) as HTMLElement | null;
+    if (optEl) {
+      optEl.classList.add('is-highlighted');
+      ingSearch?.setAttribute('aria-activedescendant', optEl.id);
+      if (scrollIntoView) {
+        optEl.scrollIntoView({ block: 'nearest' });
+      }
+    }
+  }
+
+  private refreshComboboxList(query: string) {
+    const trimmed = query.trim();
+    const filtered = searchIngredients(trimmed);
+    const listData = buildComboboxListHTML(filtered, this.state.ingredientId, Boolean(trimmed));
+    this.orderedComboIds = listData.orderedIds;
+
+    const listbox = this.container.querySelector('#ing-listbox') as HTMLElement | null;
+    const matchCountEl = this.container.querySelector('#ingredient-match-count') as HTMLElement | null;
+    const clearBtn = this.container.querySelector('#ing-combo-clear') as HTMLButtonElement | null;
+
+    if (listbox) {
+      listbox.innerHTML = listData.html;
+    }
+    if (matchCountEl) {
+      matchCountEl.textContent = trimmed
+        ? `${filtered.length} ${filtered.length === 1 ? 'match' : 'matches'}`
+        : `${INGREDIENTS.length} items`;
+    }
+    if (clearBtn) {
+      clearBtn.hidden = trimmed.length === 0;
+    }
+
+    const curIdx = this.orderedComboIds.indexOf(this.state.ingredientId);
+    this.comboHighlightIndex = curIdx >= 0 ? curIdx : 0;
+    this.updateComboHighlight(false);
+  }
+
+  private openCombobox() {
+    const combo = this.container.querySelector('#calc-ing-combobox');
+    const trigger = this.container.querySelector('#calc-ingredient-trigger');
+    const popover = this.container.querySelector('#ing-combo-popover') as HTMLElement | null;
+    const search = this.container.querySelector('#calc-ingredient-search') as HTMLInputElement | null;
+    if (!combo || !trigger || !popover || !search) return;
+
+    this.comboOpen = true;
+    combo.classList.add('is-open');
+    trigger.setAttribute('aria-expanded', 'true');
+    search.setAttribute('aria-expanded', 'true');
+    popover.hidden = false;
+
+    this.refreshComboboxList(this.state.searchQuery);
+    this.updateComboHighlight(true);
+    search.focus();
+  }
+
+  private closeCombobox(returnFocusToTrigger: boolean) {
+    const combo = this.container.querySelector('#calc-ing-combobox');
+    const trigger = this.container.querySelector('#calc-ingredient-trigger') as HTMLButtonElement | null;
+    const popover = this.container.querySelector('#ing-combo-popover') as HTMLElement | null;
+    const search = this.container.querySelector('#calc-ingredient-search') as HTMLInputElement | null;
+    if (!combo || !trigger || !popover) return;
+
+    this.comboOpen = false;
+    this.state.searchQuery = '';
+    if (search) {
+      search.value = '';
+      search.setAttribute('aria-expanded', 'false');
+      search.removeAttribute('aria-activedescendant');
+    }
+
+    combo.classList.remove('is-open');
+    trigger.setAttribute('aria-expanded', 'false');
+    popover.hidden = true;
+    this.refreshComboboxList('');
+
+    if (returnFocusToTrigger) {
+      trigger.focus();
+    }
+  }
+
+  private selectIngredient(nextId: string, closePopover = true, returnFocus = true) {
+    const ing = getIngredientById(nextId);
+    if (!ing) return;
+
+    this.state.ingredientId = nextId;
+    this.state.showAlternate = false;
+
+    const triggerName = this.container.querySelector('#ing-trigger-name');
+    const triggerState = this.container.querySelector('#ing-trigger-state');
+    if (triggerName) triggerName.textContent = ing.name;
+    if (triggerState) triggerState.textContent = ing.state;
+
+    this.container.querySelectorAll('.preset-chip').forEach((chip) => {
+      const isSelected = (chip as HTMLElement).dataset.presetId === nextId;
+      chip.classList.toggle('active', isSelected);
+      chip.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    });
+
+    this.updateResultsOnly();
+
+    if (closePopover && this.comboOpen) {
+      this.closeCombobox(returnFocus);
+    } else {
+      this.refreshComboboxList(this.state.searchQuery);
     }
   }
 
@@ -603,44 +865,94 @@ export class CalculatorComponent {
       });
     }
 
-    const ingSearch = this.container.querySelector('#calc-ingredient-search') as HTMLInputElement;
-    const ingSelect = this.container.querySelector('#calc-ingredient-select') as HTMLSelectElement;
-    const matchCountEl = this.container.querySelector('#ingredient-match-count') as HTMLElement;
-
-    if (ingSearch && ingSelect) {
-      ingSearch.addEventListener('input', (e) => {
-        const query = (e.target as HTMLInputElement).value;
-        this.state.searchQuery = query;
-        const trimmed = query.trim();
-        const filtered = searchIngredients(trimmed);
-
-        if (filtered.length > 0 && !filtered.some((ing) => ing.id === this.state.ingredientId)) {
-          this.state.ingredientId = filtered[0].id;
-          this.state.showAlternate = false;
-          this.updateResultsOnly();
+    // Preset quick chips (e.g. 12 flour types on /grams-to-cups/flour/)
+    this.container.querySelectorAll<HTMLButtonElement>('.preset-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const nextId = chip.dataset.presetId;
+        if (nextId) {
+          this.selectIngredient(nextId, true, false);
         }
+      });
+    });
 
-        ingSelect.innerHTML = buildIngredientOptionsHTML(
-          filtered,
-          this.state.ingredientId,
-          Boolean(trimmed)
-        );
+    // Unified searchable combobox
+    const trigger = this.container.querySelector('#calc-ingredient-trigger') as HTMLButtonElement | null;
+    const ingSearch = this.container.querySelector('#calc-ingredient-search') as HTMLInputElement | null;
+    const ingListbox = this.container.querySelector('#ing-listbox') as HTMLElement | null;
+    const clearBtn = this.container.querySelector('#ing-combo-clear') as HTMLButtonElement | null;
 
-        if (matchCountEl) {
-          matchCountEl.textContent = trimmed
-            ? `${filtered.length} ${filtered.length === 1 ? 'match' : 'matches'}`
-            : `${INGREDIENTS.length} items`;
+    if (trigger) {
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (this.comboOpen) {
+          this.closeCombobox(false);
+        } else {
+          this.openCombobox();
+        }
+      });
+
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (!this.comboOpen) this.openCombobox();
         }
       });
     }
 
-    if (ingSelect) {
-      ingSelect.addEventListener('change', (e) => {
-        const nextId = (e.target as HTMLSelectElement).value;
-        if (!nextId) return;
-        this.state.ingredientId = nextId;
-        this.state.showAlternate = false;
-        this.updateResultsOnly();
+    if (ingSearch) {
+      ingSearch.addEventListener('input', (e) => {
+        const query = (e.target as HTMLInputElement).value;
+        this.state.searchQuery = query;
+        this.refreshComboboxList(query);
+      });
+
+      ingSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (this.orderedComboIds.length > 0) {
+            this.comboHighlightIndex = (this.comboHighlightIndex + 1) % this.orderedComboIds.length;
+            this.updateComboHighlight(true);
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (this.orderedComboIds.length > 0) {
+            this.comboHighlightIndex =
+              (this.comboHighlightIndex - 1 + this.orderedComboIds.length) % this.orderedComboIds.length;
+            this.updateComboHighlight(true);
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const chosenId = this.orderedComboIds[this.comboHighlightIndex];
+          if (chosenId) {
+            this.selectIngredient(chosenId, true, true);
+          }
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          this.closeCombobox(true);
+        } else if (e.key === 'Tab') {
+          this.closeCombobox(false);
+        }
+      });
+    }
+
+    if (clearBtn && ingSearch) {
+      clearBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.state.searchQuery = '';
+        ingSearch.value = '';
+        this.refreshComboboxList('');
+        ingSearch.focus();
+      });
+    }
+
+    if (ingListbox) {
+      ingListbox.addEventListener('click', (e) => {
+        const option = (e.target as HTMLElement).closest('.ing-combo-option') as HTMLElement | null;
+        if (!option) return;
+        const nextId = option.dataset.ingredientId;
+        if (nextId) {
+          this.selectIngredient(nextId, true, true);
+        }
       });
     }
 

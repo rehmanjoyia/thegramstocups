@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-labelledby="ctac-title ctac-desc">
+  <title id="ctac-title">Cake Tin Area Comparison Drawn to Scale</title>
+  <desc id="ctac-desc">Scale geometric comparison showing an 8-inch round pan (50.3 sq in, 1.00x reference), a 9-inch round pan (63.6 sq in, 1.27x batter), and an 8-inch square pan (64.0 sq in, 1.27x batter) with its inscribed 8-inch circle highlighting the four corner triangles.</desc>
+  <rect width="800" height="380" rx="12" fill="#FAF8F5" />
+
+  <text x="36" y="42" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#1C1917">Cake Tins Scale by Area, Not Pan Width</text>
+  <text x="36" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#57534E">Stepping from 8&quot; to 9&quot; round, or round to square, adds 27% more surface area (drawn to scale at 17 px/in)</text>
+
+  <!-- Panel 1: 8" Round Reference -->
+  <rect x="36" y="84" width="224" height="246" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+  <circle cx="148" cy="184" r="68" fill="#F5F2EB" stroke="#78716C" stroke-width="2" />
+  <text x="148" y="172" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1C1917">8&quot; Round (20 cm)</text>
+  <text x="148" y="192" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#44403C">50.3 sq in</text>
+  <text x="148" y="210" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#57534E">324 cm&#178;</text>
+  <text x="148" y="294" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#57534E">1.00&#215; reference baseline</text>
+  <text x="148" y="313" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#78716C">250g flour stays 250g</text>
+
+  <!-- Panel 2: 9" Round (+27%) -->
+  <rect x="284" y="84" width="232" height="246" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+  <circle cx="400" cy="184" r="76.5" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.2" />
+  <circle cx="400" cy="184" r="68" fill="#F5F2EB" opacity="0.55" stroke="#9A3412" stroke-width="1.25" stroke-dasharray="4 3" />
+  <text x="400" y="172" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#7C2D12">9&quot; Round (23 cm)</text>
+  <text x="400" y="192" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">63.6 sq in</text>
+  <text x="400" y="210" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#57534E">410 cm&#178;</text>
+  <text x="400" y="294" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#9A3412">1.27&#215; batter (+27%)</text>
+  <text x="400" y="313" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#57534E">250g flour &#8594; 318g flour</text>
+
+  <!-- Panel 3: 8" Square (4 corners add 27.3%) -->
+  <rect x="540" y="84" width="224" height="246" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+  <rect x="584" y="116" width="136" height="136" rx="4" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.2" />
+  <circle cx="652" cy="184" r="68" fill="#F5F2EB" stroke="#9A3412" stroke-width="1.25" stroke-dasharray="4 3" />
+  <text x="652" y="172" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#7C2D12">8&quot; Square (20&#215;20 cm)</text>
+  <text x="652" y="192" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">64.0 sq in</text>
+  <text x="652" y="210" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#57534E">413 cm&#178;</text>
+  <text x="652" y="294" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#9A3412">1.27&#215; (4 / &#960; = 1.273)</text>
+  <text x="652" y="313" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#57534E">Matches 9&quot; round tin volume</text>
+
+  <text x="36" y="357" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#57534E">Formulas: Round area = &#960; &#215; r&#178;  |  Square &amp; Rectangle = length &#215; width  |  Compare volume (area &#215; depth) when pan depths differ.</text>
+</svg>

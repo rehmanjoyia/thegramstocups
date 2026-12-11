@@ -1,4 +1,6 @@
 import { CalculatorComponent } from './components/calculator.ts';
+import { RecipeParserComponent } from './components/recipeParser.ts';
+import { CakeTinConverterComponent } from './components/cakeTinConverter.ts';
 import { initNavigation } from './components/navigation.ts';
 import { initContactForm } from './components/contactForm.ts';
 import { INGREDIENTS } from './data/ingredients.ts';
@@ -154,5 +156,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     new CalculatorComponent('calculator-app', initialState);
+  }
+
+  // Initialize Recipe Parser tool if present on current page
+  const parserContainer = document.getElementById('recipe-parser-app');
+  if (parserContainer) {
+    new RecipeParserComponent('recipe-parser-app');
+  }
+
+  // Initialize Cake Tin Converter tool if present on current page
+  const cakeTinContainer = document.getElementById('cake-tin-app');
+  if (cakeTinContainer) {
+    new CakeTinConverterComponent('cake-tin-app');
   }
 });

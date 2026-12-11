@@ -50,7 +50,7 @@
         "@id": "https://thegramstocups.com/about/#person"
       },
       "datePublished": "2026-09-29",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-11",
       "inLanguage": "en"
     },
     {
@@ -79,7 +79,7 @@
         }
       },
       "datePublished": "2026-09-29",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-11",
       "mainEntityOfPage": {
         "@id": "https://thegramstocups.com/conversion-chart/#webpage"
       },
@@ -143,6 +143,8 @@
             <ul class="dropdown-menu" role="menu">
               <li><a href="/" class="dropdown-link" role="menuitem">Grams to Cups</a></li>
               <li><a href="/cups-to-grams/" class="dropdown-link" role="menuitem">Cups to Grams</a></li>
+              <li><a href="/recipe-parser/" class="dropdown-link" role="menuitem">Recipe Parser</a></li>
+              <li><a href="/cake-tin-conversion/" class="dropdown-link" role="menuitem">Cake Tin Converter</a></li>
               <li><a href="/50-grams-to-cups/" class="dropdown-link" role="menuitem">50g Matrix</a></li>
               <li><a href="/100-grams-to-cups/" class="dropdown-link" role="menuitem">100g Matrix</a></li>
             </ul>
@@ -203,6 +205,8 @@
           <ul class="mobile-nav-list">
             <li><a href="/" class="mobile-nav-link">Grams to Cups</a></li>
             <li><a href="/cups-to-grams/" class="mobile-nav-link">Cups to Grams</a></li>
+            <li><a href="/recipe-parser/" class="mobile-nav-link">Recipe Parser</a></li>
+            <li><a href="/cake-tin-conversion/" class="mobile-nav-link">Cake Tin Converter</a></li>
             <li><a href="/50-grams-to-cups/" class="mobile-nav-link">50g Matrix</a></li>
             <li><a href="/100-grams-to-cups/" class="mobile-nav-link">100g Matrix</a></li>
           </ul>
@@ -265,17 +269,17 @@
       <p class="hero-instruction">
         Every row states the ingredient prep (spooned, packed, unsifted, or liquid) so nothing catches you off guard mid-bake.
       </p>
-      <p class="no-print" style="font-size:0.875rem; color:var(--text-muted, #78716C); margin-top:0.75rem;">
-        Reviewed by <a href="/about/">Noah Johnson</a> &middot; Last updated: <time datetime="2026-12-10">10 December 2026</time>
+      <p class="no-print" style="font-size:0.875rem; color:var(--text-muted, #57534E); margin-top:0.75rem;">
+        Reviewed by <a href="/about/">Noah Johnson</a> &middot; Last updated: <time datetime="2026-12-11">11 December 2026</time>
       </p>
     </section>
 
     <!-- Print & PDF Action Bar -->
     <div class="print-action-bar">
       <div class="print-action-buttons">
-        <button type="button" class="btn-print-chart" id="btn-print-chart" aria-label="Print conversion chart">
+        <button type="button" class="btn-print-chart" id="btn-print-chart" aria-label="Print this page">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-          <span>Print chart</span>
+          <span>Print this page</span>
         </button>
         <a href="/images/grams-to-cups-chart-printable.pdf" download="grams-to-cups-chart-printable.pdf" class="btn-download-pdf">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -303,7 +307,7 @@
 
         <div class="table-wrapper" style="margin: 1.25rem 0;">
           <table class="data-table">
-            <caption style="text-align:left; font-size:0.85rem; color:var(--text-muted, #78716C); margin-bottom:0.5rem; caption-side:top;">
+            <caption style="text-align:left; font-size:0.85rem; color:var(--text-muted, #57534E); margin-bottom:0.5rem; caption-side:top;">
               Printable grams to US Customary cups chart (50g to 500g across 14 kitchen staples)
             </caption>
             <thead>
@@ -348,16 +352,16 @@
 
         <div class="table-wrapper" style="margin: 1.25rem 0;">
           <table class="data-table">
-            <caption style="text-align:left; font-size:0.85rem; color:var(--text-muted, #78716C); margin-bottom:0.5rem; caption-side:top;">
+            <caption style="text-align:left; font-size:0.85rem; color:var(--text-muted, #57534E); margin-bottom:0.5rem; caption-side:top;">
               Printable US cup fractions and 250 mL Metric cups in grams (same prep states as Table 1: spooned flour, packed brown sugar, unsifted powdered sugar)
             </caption>
             <thead>
               <tr>
                 <th scope="col" style="text-align: left;">Ingredient</th>
-                <th scope="col" class="text-right">&frac14; US</th>
-                <th scope="col" class="text-right">&frac13; US</th>
-                <th scope="col" class="text-right">&frac12; US</th>
-                <th scope="col" class="text-right">&frac34; US</th>
+                <th scope="col" class="text-right"><span class="table-frac">&frac14;</span> US</th>
+                <th scope="col" class="text-right"><span class="table-frac">&frac13;</span> US</th>
+                <th scope="col" class="text-right"><span class="table-frac">&frac12;</span> US</th>
+                <th scope="col" class="text-right"><span class="table-frac">&frac34;</span> US</th>
                 <th scope="col" class="text-right">1 US Cup</th>
                 <th scope="col" class="text-right">Metric (250 mL)</th>
               </tr>
@@ -416,7 +420,7 @@
 
           <div class="table-wrapper" style="margin: 1.25rem 0;">
             <table class="data-table">
-              <caption style="text-align:left; font-size:0.85rem; color:var(--text-muted, #78716C); margin-bottom:0.5rem; caption-side:top;">
+              <caption style="text-align:left; font-size:0.85rem; color:var(--text-muted, #57534E); margin-bottom:0.5rem; caption-side:top;">
                 Decimal-to-fraction &amp; US tablespoon quick reference key
               </caption>
               <thead>
@@ -440,7 +444,7 @@
 
           <h2 class="section-title">Printing tips &amp; baking with UK or Australian 250 mL cups</h2>
           <p>
-            Hit the Print chart button above to open a clean landscape view. Our print layout hides site menus, buttons, and footer links so only the tables and notes hit the page. Tape it inside a pantry door, or save a PDF copy to your phone.
+            Hit the Print this page button above to open a clean landscape view. Our print layout hides site menus, buttons, and footer links so only the tables and notes hit the page. Tape it inside a pantry door, or save a PDF copy to your phone.
           </p>
           <p>
             Table 1 uses the US 236.588 mL cup. If you bake with 250 mL cups in Australia, the UK, Canada, or New Zealand, don't use those decimals straight. Check the last column of Table 2 for 250 mL gram weights, or switch to Metric on our <a href="/">main grams-to-cups tool</a>. You'll also find every regional cup size in our <a href="/cup-sizes/">cup sizes guide</a>.
@@ -581,12 +585,15 @@
           <ul class="footer-links">
             <li><a href="/guides/">Baking &amp; Measurement Guides</a></li>
             <li><a href="/cups-to-grams/">Cups to Grams Converter</a></li>
+            <li><a href="/recipe-parser/">Recipe Parser Tool</a></li>
+            <li><a href="/cake-tin-conversion/">Cake Tin Converter</a></li>
             <li><a href="/50-grams-to-cups/">50 Grams to Cups Matrix</a></li>
             <li><a href="/100-grams-to-cups/">100 Grams to Cups Matrix</a></li>
             <li><a href="/grams-per-cup/">Master Density Chart</a></li>
             <li><a href="/cup-sizes/">US vs Metric Cup Sizes</a></li>
             <li><a href="/how-to-measure-flour/">How to Measure Flour</a></li>
             <li><a href="/conversion-chart/">Printable Conversion Chart</a></li>
+            <li><a href="/data/">Open Ingredient Dataset (CSV/JSON)</a></li>
           </ul>
         </div>
 
@@ -604,7 +611,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 thegramstocups.com &mdash; All rights reserved. Culinary measurements are for informational baking and cooking use.</p>
+        <p>&copy; 2026 TheGramstoCups. All rights reserved. Culinary measurements are for informational baking and cooking use.</p>
       </div>
     </div>
   </footer>

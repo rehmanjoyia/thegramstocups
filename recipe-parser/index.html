@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <title>Recipe Parser: Convert Grams and Cups in a Whole Recipe</title>
+  <meta name="description" content="Paste a full baking recipe to convert grams to cups and cups to grams line by line across 64 ingredients and 4 cup sizes. Runs privately in your browser." />
+  <link rel="canonical" href="https://thegramstocups.com/recipe-parser/" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HVJWGWDZM9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-HVJWGWDZM9');
+  </script>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- Preload critical above-fold fonts -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fraunces-latin-wght-normal-ukD16Tqj.woff2">
+
+  <!-- DNS Prefetch for Analytics -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="dns-prefetch" href="https://www.google-analytics.com">
+  <link rel="stylesheet" href="/src/styles/main.css" />
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://thegramstocups.com/recipe-parser/#webpage",
+      "url": "https://thegramstocups.com/recipe-parser/",
+      "name": "Recipe Parser: Convert Grams and Cups in a Whole Recipe",
+      "description": "Paste a full baking recipe to convert grams to cups and cups to grams line by line across 64 ingredients and 4 cup sizes. Runs privately in your browser.",
+      "isPartOf": {
+        "@id": "https://thegramstocups.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thegramstocups.com/#organization"
+      },
+      "author": {
+        "@id": "https://thegramstocups.com/about/#person"
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://thegramstocups.com/recipe-parser/#webapp",
+      "name": "TheGramstoCups Recipe Parser",
+      "url": "https://thegramstocups.com/recipe-parser/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Bidirectional grams to cups and cups, tablespoons, teaspoons, or sticks to grams",
+        "64 source-backed baking and pantry ingredient densities",
+        "4 cup standards: US Customary (236.6 mL), US Legal (240 mL), Metric (250 mL), Rice Cooker (180 mL)",
+        "Range conversion support and manual ingredient match combobox",
+        "100% client-side conversion with one-click copy"
+      ],
+      "author": {
+        "@id": "https://thegramstocups.com/about/#person"
+      },
+      "publisher": {
+        "@id": "https://thegramstocups.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://thegramstocups.com/recipe-parser/#webpage"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thegramstocups.com/recipe-parser/#article",
+      "headline": "Recipe Parser: Convert Grams and Cups in a Whole Recipe",
+      "description": "Paste a full baking recipe to convert grams to cups and cups to grams line by line across 64 ingredients and 4 cup sizes. Runs privately in your browser.",
+      "url": "https://thegramstocups.com/recipe-parser/",
+      "image": "https://thegramstocups.com/og-image.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://thegramstocups.com/about/#person",
+        "name": "Noah Johnson",
+        "url": "https://thegramstocups.com/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://thegramstocups.com/#organization",
+        "name": "TheGramstoCups",
+        "url": "https://thegramstocups.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thegramstocups.com/logo.png",
+          "width": 2172,
+          "height": 724
+        }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "mainEntityOfPage": {
+        "@id": "https://thegramstocups.com/recipe-parser/#webpage"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://thegramstocups.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Recipe Parser",
+          "item": "https://thegramstocups.com/recipe-parser/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="TheGramstoCups" />
+  <meta property="og:url" content="https://thegramstocups.com/recipe-parser/" />
+  <meta property="og:title" content="Recipe Parser: Convert Grams and Cups in a Whole Recipe" />
+  <meta property="og:description" content="Paste a full baking recipe to convert grams to cups and cups to grams line by line across 64 ingredients and 4 cup sizes. Runs privately in your browser." />
+  <meta property="og:image" content="https://thegramstocups.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Recipe Parser: Convert Grams and Cups in a Whole Recipe" />
+  <meta name="twitter:description" content="Paste a full baking recipe to convert grams to cups and cups to grams line by line across 64 ingredients and 4 cup sizes. Runs privately in your browser." />
+  <meta name="twitter:image" content="https://thegramstocups.com/og-image.png" />
+</head>
+<body>
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="Grams to Cups Homepage">
+        <img src="/logo.svg" alt="Grams to Cups" class="brand-logo-img" width="200" height="67" fetchpriority="high" />
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li class="nav-item has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+              Conversions
+              <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <ul class="dropdown-menu" role="menu">
+              <li><a href="/" class="dropdown-link" role="menuitem">Grams to Cups</a></li>
+              <li><a href="/cups-to-grams/" class="dropdown-link" role="menuitem">Cups to Grams</a></li>
+              <li><a href="/recipe-parser/" class="dropdown-link" role="menuitem">Recipe Parser</a></li>
+              <li><a href="/cake-tin-conversion/" class="dropdown-link" role="menuitem">Cake Tin Converter</a></li>
+              <li><a href="/50-grams-to-cups/" class="dropdown-link" role="menuitem">50g Matrix</a></li>
+              <li><a href="/100-grams-to-cups/" class="dropdown-link" role="menuitem">100g Matrix</a></li>
+            </ul>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+              Ingredients
+              <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-grid" role="menu">
+              <li><a href="/grams-to-cups/flour/" class="dropdown-link" role="menuitem">All-Purpose Flour</a></li>
+              <li><a href="/grams-to-cups/sugar/" class="dropdown-link" role="menuitem">Granulated Sugar</a></li>
+              <li><a href="/grams-to-cups/butter/" class="dropdown-link" role="menuitem">Butter</a></li>
+              <li><a href="/grams-to-cups/brown-sugar/" class="dropdown-link" role="menuitem">Brown Sugar</a></li>
+              <li><a href="/grams-to-cups/powdered-sugar/" class="dropdown-link" role="menuitem">Powdered Sugar</a></li>
+              <li><a href="/grams-to-cups/oats/" class="dropdown-link" role="menuitem">Rolled Oats</a></li>
+              <li><a href="/grams-to-cups/rice/" class="dropdown-link" role="menuitem">White Rice</a></li>
+              <li><a href="/grams-to-cups/oil/" class="dropdown-link" role="menuitem">Cooking Oil</a></li>
+              <li><a href="/grams-to-cups/milk/" class="dropdown-link" role="menuitem">Whole Milk</a></li>
+              <li><a href="/grams-to-cups/honey/" class="dropdown-link" role="menuitem">Honey</a></li>
+              <li><a href="/guides/yogurt-grams-to-cups/" class="dropdown-link" role="menuitem">Yogurt</a></li>
+              <li><a href="/guides/cocoa-powder-and-chocolate-chips-grams-to-cups/" class="dropdown-link" role="menuitem">Cocoa &amp; Chocolate Chips</a></li>
+              <li><a href="/guides/water-grams-to-cups-and-ml/" class="dropdown-link" role="menuitem">Water &amp; Liquids</a></li>
+              <li><a href="/guides/salt-and-leaveners-weight-guide/" class="dropdown-link" role="menuitem">Salt, Yeast &amp; Leaveners</a></li>
+              <li class="dropdown-menu-footer"><a href="/grams-per-cup/" class="dropdown-link dropdown-link-all" role="menuitem">Browse all 64 ingredients &rarr;</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="/guides/" class="nav-link">Guides</a></li>
+          <li class="nav-item"><a href="/cup-sizes/" class="nav-link">Cup Sizes</a></li>
+          <li class="nav-item"><a href="/grams-per-cup/" class="nav-link">Density Chart</a></li>
+          <li class="nav-item"><a href="/methodology/" class="nav-link">Methodology</a></li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu Overlay -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay" aria-hidden="true">
+    <div class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+      <div class="mobile-nav-header">
+        <a href="/" class="brand-logo" aria-label="Grams to Cups Homepage">
+          <img src="/logo.svg" alt="Grams to Cups" class="brand-logo-img" width="144" height="48" style="height:48px; width:auto;" />
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-close" style="display:flex;" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav-scroll" aria-label="Mobile Navigation">
+        <!-- Pillar 1: Conversions -->
+        <div class="mobile-nav-group">
+          <div class="mobile-nav-group-title">Conversions</div>
+          <ul class="mobile-nav-list">
+            <li><a href="/" class="mobile-nav-link">Grams to Cups</a></li>
+            <li><a href="/cups-to-grams/" class="mobile-nav-link">Cups to Grams</a></li>
+            <li><a href="/recipe-parser/" class="mobile-nav-link">Recipe Parser</a></li>
+            <li><a href="/cake-tin-conversion/" class="mobile-nav-link">Cake Tin Converter</a></li>
+            <li><a href="/50-grams-to-cups/" class="mobile-nav-link">50g Matrix</a></li>
+            <li><a href="/100-grams-to-cups/" class="mobile-nav-link">100g Matrix</a></li>
+          </ul>
+        </div>
+
+        <!-- Pillar 2: Popular Ingredients -->
+        <div class="mobile-nav-group">
+          <div class="mobile-nav-group-title">Popular Ingredients</div>
+          <div class="mobile-ingredient-grid">
+            <a href="/grams-to-cups/flour/" class="mobile-ingredient-chip">Flour</a>
+            <a href="/grams-to-cups/sugar/" class="mobile-ingredient-chip">Sugar</a>
+            <a href="/grams-to-cups/butter/" class="mobile-ingredient-chip">Butter</a>
+            <a href="/grams-to-cups/brown-sugar/" class="mobile-ingredient-chip">Brown Sugar</a>
+            <a href="/grams-to-cups/powdered-sugar/" class="mobile-ingredient-chip">Powdered Sugar</a>
+            <a href="/grams-to-cups/oats/" class="mobile-ingredient-chip">Rolled Oats</a>
+            <a href="/grams-to-cups/rice/" class="mobile-ingredient-chip">Rice</a>
+            <a href="/grams-to-cups/oil/" class="mobile-ingredient-chip">Cooking Oil</a>
+            <a href="/grams-to-cups/milk/" class="mobile-ingredient-chip">Whole Milk</a>
+            <a href="/grams-to-cups/honey/" class="mobile-ingredient-chip">Honey</a>
+            <a href="/guides/yogurt-grams-to-cups/" class="mobile-ingredient-chip">Yogurt</a>
+            <a href="/guides/cocoa-powder-and-chocolate-chips-grams-to-cups/" class="mobile-ingredient-chip">Cocoa &amp; Choc</a>
+            <a href="/guides/water-grams-to-cups-and-ml/" class="mobile-ingredient-chip">Water</a>
+            <a href="/guides/salt-and-leaveners-weight-guide/" class="mobile-ingredient-chip">Salt &amp; Yeast</a>
+          </div>
+          <a href="/grams-per-cup/" class="mobile-nav-link" style="margin-top:0.5rem; font-weight:600; color:var(--brand-terracotta);">Browse all 64 ingredients &rarr;</a>
+        </div>
+
+        <!-- Pillar 3: Guides & Standards -->
+        <div class="mobile-nav-group">
+          <div class="mobile-nav-group-title">Guides &amp; Standards</div>
+          <ul class="mobile-nav-list">
+            <li><a href="/guides/" class="mobile-nav-link">All Baking Guides</a></li>
+            <li><a href="/cup-sizes/" class="mobile-nav-link">Cup Sizes</a></li>
+            <li><a href="/grams-per-cup/" class="mobile-nav-link">Density Chart</a></li>
+            <li><a href="/methodology/" class="mobile-nav-link">Methodology</a></li>
+            <li><a href="/how-to-measure-flour/" class="mobile-nav-link">How to Measure Flour</a></li>
+            <li><a href="/conversion-chart/" class="mobile-nav-link">Printable Conversion Chart</a></li>
+          </ul>
+        </div>
+
+        <!-- Drawer Footer Utility -->
+        <div class="mobile-drawer-footer">
+          <div class="mobile-drawer-legal">
+            <a href="/about/">About Us</a>
+            <span>&bull;</span>
+            <a href="/contact/">Contact Us</a>
+          </div>
+          <p class="mobile-drawer-copy">&copy; 2026 TheGramstoCups</p>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main-content" class="container">
+    <section class="hero-section">
+      <nav aria-label="Breadcrumb" style="font-size:0.875rem; color:var(--text-muted, #57534E); margin-bottom:0.75rem;">
+        <a href="/">Home</a> &rsaquo; <span aria-current="page">Recipe Parser</span>
+      </nav>
+      <h1 class="hero-title">Recipe Parser: Convert Grams and Cups in a Whole Recipe</h1>
+      <p class="hero-subhead hero-direct-answer">
+        <strong>Paste any full ingredient list below to convert grams to cups and cups, tablespoons, or teaspoons back to grams in one pass.</strong>
+      </p>
+      <p class="hero-instruction">
+        Works across 64 baking and pantry ingredients and 4 cup sizes (US Customary, US Legal, Metric 250 mL, and 180 mL Rice Cooker). Everything runs in your browser tab with zero cookies or uploads.
+      </p>
+      <p style="font-size:0.875rem; color:var(--text-muted, #57534E); margin-top:0.75rem;">
+        Reviewed by <a href="/about/">Noah Johnson</a> &middot; Last updated: <time datetime="2026-12-11">11 December 2026</time>
+      </p>
+    </section>
+
+    <!-- Interactive Recipe Parser App (with static fallback preview for no-JS crawlers) -->
+    <div id="recipe-parser-app">
+      <div class="calculator-card parser-card">
+        <noscript>
+          <p class="calc-noscript-notice" style="font-size:0.875rem; color:var(--text-secondary); margin-bottom:0.75rem; text-align:center;">
+            <em>JavaScript is disabled. The preview below shows how our sample recipe converts under US Customary cups (236.6 mL).</em>
+          </p>
+        </noscript>
+        <div class="parser-workspace">
+          <div class="parser-pane">
+            <label class="form-label" for="fallback-parser-input">Sample recipe input</label>
+            <textarea id="fallback-parser-input" class="parser-textarea" rows="6" readonly disabled aria-disabled="true">250g flour
+200g sugar
+1/2 cup butter
+2 tbsp olive oil
+1 tsp baking powder
+100g chocolate chips</textarea>
+          </div>
+          <div class="parser-pane">
+            <label class="form-label" for="fallback-parser-output">Sample converted recipe (US Customary)</label>
+            <textarea id="fallback-parser-output" class="parser-textarea parser-output-textarea" rows="6" readonly disabled aria-disabled="true">250g flour [2.08 US cups · 2 cups + 1 tbsp + 1 tsp]
+200g sugar [1.01 US cups · 1 cup + ½ tsp]
+1/2 cup butter [113.5g · 1 stick]
+2 tbsp olive oil [27g]
+1 tsp baking powder [4g]
+100g chocolate chips [0.59 US cups · ½ cup + 1 tbsp + 1¼ tsp]</textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual Workflow -->
+    <section class="content-section">
+      <h2 class="section-title">How our recipe parser handles mixed units</h2>
+      <div class="prose">
+        <p>
+          Most recipe converters force you into one direction at a time. Ours checks each line on its own. If line one asks for <code>250g flour</code> and line three asks for <code>1/2 cup butter</code>, the parser reads both directions in one click and adds the converted amount inside square brackets.
+        </p>
+        <p>
+          Nothing leaves your device. All text matching and weight math run right inside your current browser tab using the same <a href="/methodology/">King Arthur Baking, Land O'Lakes, and USDA weight baselines and rounding rules</a> as our single converters.
+        </p>
+      </div>
+
+      <figure class="editorial-figure">
+        <img src="/images/diagrams/recipe-parser-workflow.svg" alt="Three-step diagram showing how pasted recipes are matched against 64 ingredients and converted both ways in your browser" width="800" height="380" loading="lazy" decoding="async" />
+        <figcaption class="editorial-figcaption">Every line runs locally against our 64-ingredient table, while unmatched items offer a fast manual dropdown picker.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Supported Formats Table -->
+    <section class="content-section">
+      <h2 class="section-title">Supported recipe formats and examples</h2>
+      <div class="prose">
+        <p>
+          You don't need to clean up fractions, British spellings, or comma notes before pasting. Here is what the parser recognizes automatically under the default US Customary (236.6 mL) setting:
+        </p>
+      </div>
+
+      <div class="table-wrapper" style="margin: 1.25rem 0;">
+        <table class="data-table">
+          <caption>Input patterns supported by the recipe parser and exact US Customary outputs</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="text-align:left;">Recipe line pattern</th>
+              <th scope="col" style="text-align:left;">Sample input</th>
+              <th scope="col" style="text-align:left;">Parser output (US Customary)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" style="text-align:left;">Grams or kilograms</th>
+              <td><code>250g flour</code> / <code>1kg sugar</code></td>
+              <td><code>[2.08 US cups · 2 cups + 1 tbsp + 1 tsp]</code> / <code>[5.05 US cups · 5 cups + 2½ tsp]</code></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align:left;">Whole, ASCII, or Unicode cups</th>
+              <td><code>1 1/2 cups granulated sugar</code> / <code>½ cup butter</code></td>
+              <td><code>[297g]</code> / <code>[113.5g · 1 stick]</code></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align:left;">Tablespoons &amp; teaspoons</th>
+              <td><code>2 tbsp olive oil</code> / <code>1 tsp baking powder</code></td>
+              <td><code>[27g]</code> / <code>[4g]</code></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align:left;">Butter sticks</th>
+              <td><code>2 sticks unsalted butter</code></td>
+              <td><code>[227g]</code></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align:left;">Weight or cup ranges</th>
+              <td><code>200-250g all-purpose flour</code></td>
+              <td><code>[1.67–2.08 US cups]</code></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align:left;">Common UK/US aliases</th>
+              <td><code>200g plain flour</code> / <code>1 cup icing sugar</code></td>
+              <td>Matches All-Purpose Flour (120g/cup) &amp; Powdered Sugar (113g/cup)</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align:left;">Headings &amp; vague pinches</th>
+              <td><code>For the glaze:</code> / <code>a pinch of salt</code> / <code>2 large eggs</code></td>
+              <td>Left untouched without errors in your copied text</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Limits & Kitchen Notes -->
+    <section class="content-section">
+      <h2 class="section-title">Unmatched ingredients, prep states, and limits</h2>
+      <div class="prose">
+        <p>
+          If a line has an amount like <code>100g almond paste</code> that isn't part of our 64 pantry items yet, we never silently skip or fake the weight. Instead, that line appears right below the output box with a searchable menu so you can pick the closest match yourself.
+        </p>
+        <p>
+          Keep prep states in mind as you bake. Dry flour assumes you fluff, spoon, and level each cup (120g per US cup), not scoop straight from the bag; check our <a href="/how-to-measure-flour/">flour measuring guide</a> if your cookies run dry. Switching between US and Australian or British recipes? Tap <strong>Metric (250 mL)</strong> above the box, and compare <a href="/cup-sizes/">global cup sizes</a> or <a href="/guides/measuring-odd-cup-amounts/">odd cup fractions</a> whenever a recipe splits cups into spoons.
+        </p>
+        <p>
+          Need to convert just one ingredient quickly, scale a single dough batch, or grab our raw table? Open our <a href="/">homepage grams-to-cups converter</a>, <a href="/cups-to-grams/">cups-to-grams tool</a>, <a href="/grams-per-cup/">64-ingredient chart</a>, or <a href="/data/">open CSV and JSON dataset</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="footer-brand" aria-label="Grams to Cups Homepage">
+            <span class="footer-brand-title">Grams <span class="footer-brand-accent">to</span> Cups</span>
+          </a>
+          <p style="font-size:0.875rem; line-height:1.5; color:#A8A29E; margin-top:0.5rem;">
+            Source-backed kitchen scale tools and ingredient density references for accurate baking and cooking worldwide.
+          </p>
+        </div>
+
+        <nav aria-label="Footer Navigation" class="footer-nav-columns">
+
+        <div>
+          <h3 class="footer-title">Popular Ingredients</h3>
+          <ul class="footer-links">
+            <li><a href="/grams-to-cups/flour/">Flour Grams to Cups</a></li>
+            <li><a href="/grams-to-cups/sugar/">Sugar Grams to Cups</a></li>
+            <li><a href="/grams-to-cups/butter/">Butter Grams to Cups</a></li>
+            <li><a href="/grams-to-cups/brown-sugar/">Brown Sugar Grams to Cups</a></li>
+            <li><a href="/grams-to-cups/powdered-sugar/">Powdered Sugar Grams to Cups</a></li>
+            <li><a href="/grams-to-cups/oats/">Rolled Oats Grams to Cups</a></li>
+            <li><a href="/grams-to-cups/rice/">Rice Grams to Cups</a></li>
+            <li><a href="/grams-to-cups/oil/">Cooking Oil Grams to Cups</a></li>
+            <li><a href="/grams-to-cups/milk/">Whole Milk Grams to Cups</a></li>
+            <li><a href="/grams-to-cups/honey/">Honey Grams to Cups</a></li>
+            <li><a href="/grams-per-cup/">Browse All 64 Ingredients &rarr;</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Reference Tools</h3>
+          <ul class="footer-links">
+            <li><a href="/guides/">Baking &amp; Measurement Guides</a></li>
+            <li><a href="/cups-to-grams/">Cups to Grams Converter</a></li>
+            <li><a href="/recipe-parser/">Recipe Parser Tool</a></li>
+            <li><a href="/cake-tin-conversion/">Cake Tin Converter</a></li>
+            <li><a href="/50-grams-to-cups/">50 Grams to Cups Matrix</a></li>
+            <li><a href="/100-grams-to-cups/">100 Grams to Cups Matrix</a></li>
+            <li><a href="/grams-per-cup/">Master Density Chart</a></li>
+            <li><a href="/cup-sizes/">US vs Metric Cup Sizes</a></li>
+            <li><a href="/how-to-measure-flour/">How to Measure Flour</a></li>
+            <li><a href="/conversion-chart/">Printable Conversion Chart</a></li>
+            <li><a href="/data/">Open Ingredient Dataset (CSV/JSON)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Trust &amp; Company</h3>
+          <ul class="footer-links">
+            <li><a href="/methodology/">Data Methodology</a></li>
+            <li><a href="/about/">About Us</a></li>
+            <li><a href="/contact/">Contact &amp; Feedback</a></li>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Use</a></li>
+          </ul>
+        </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 TheGramstoCups. All rights reserved. Culinary measurements are for informational baking and cooking use.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

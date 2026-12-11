@@ -2,6 +2,8 @@ import type { Ingredient } from '../data/ingredients.ts';
 import type { CupStandard } from '../data/cupStandards.ts';
 import { CUP_STANDARDS, DEFAULT_CUP_STANDARD } from '../data/cupStandards.ts';
 
+export const GRAMS_PER_OUNCE = 28.349523125;
+
 export interface CupStandardComparison {
   standard: CupStandard;
   formattedValue: string;
@@ -31,6 +33,8 @@ export interface ConversionResult {
   decimalCupsFormatted: string;
   fractionFormatted: string;
   practicalMeasure: string;
+  ouncesFormatted: string;
+  millilitersFormatted: string;
   butterSticksFormatted?: string;
   tablespoonFormatted?: string;
   teaspoonFormatted?: string;
@@ -93,6 +97,8 @@ export function convertGramsToCups(
   const decimalCupsFormatted = formatCupDecimal(rawCups);
   const fractionFormatted = formatFraction(rawCups);
   const practicalMeasure = formatPracticalMeasure(rawCups, cupStandard);
+  const ouncesFormatted = formatOunces(grams);
+  const millilitersFormatted = formatMilliliters(rawCups, cupStandard);
 
   let butterSticksFormatted: string | undefined;
   if (ingredient.id === 'butter') {
@@ -133,6 +139,8 @@ export function convertGramsToCups(
     decimalCupsFormatted,
     fractionFormatted,
     practicalMeasure,
+    ouncesFormatted,
+    millilitersFormatted,
     butterSticksFormatted,
     tablespoonFormatted,
     teaspoonFormatted,
@@ -165,6 +173,27 @@ export function convertCupsToGrams(
 
   const scaleFactor = cupStandard.volumeMl / ingredient.referenceCupMl;
   return cups * ingredient.gramsPerReferenceCup * scaleFactor;
+}
+
+/**
+ * Formats gram weight in US avoirdupois ounces to 1 decimal place.
+ */
+export function formatOunces(grams: number): string {
+  if (!isFinite(grams) || isNaN(grams) || grams <= 0) return '0 oz';
+  const oz = grams / GRAMS_PER_OUNCE;
+  if (oz < 0.05) return '<0.1 oz';
+  return `${Math.round(oz * 10) / 10} oz`;
+}
+
+/**
+ * Formats cup volume in milliliters based on the active cup standard.
+ */
+export function formatMilliliters(cups: number, cupStandard: CupStandard = DEFAULT_CUP_STANDARD): string {
+  if (!isFinite(cups) || isNaN(cups) || cups <= 0) return '0 mL';
+  const ml = cups * cupStandard.volumeMl;
+  if (ml < 0.5) return '<1 mL';
+  if (ml < 10) return `${Math.round(ml * 10) / 10} mL`;
+  return `${Math.round(ml)} mL`;
 }
 
 /**
@@ -361,6 +390,8 @@ function createZeroResult(ingredient: Ingredient, cupStandard: CupStandard): Con
     decimalCupsFormatted: '0',
     fractionFormatted: '0',
     practicalMeasure: '0 cups',
+    ouncesFormatted: '0 oz',
+    millilitersFormatted: '0 mL',
     butterSticksFormatted: ingredient.id === 'butter' ? '0 sticks' : undefined,
     tablespoonFormatted: '0 tbsp',
     teaspoonFormatted: '0 tsp',
