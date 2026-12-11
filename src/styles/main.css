@@ -83,15 +83,29 @@ a:focus-visible {
   border-radius: var(--radius-sm);
 }
 
-.prose a, .data-table a, .educational-callout a {
+.prose a, .educational-callout a {
   color: var(--brand-terracotta);
   text-decoration: none;
   font-weight: 600;
 }
 
-.prose a:hover, .data-table a:hover, .educational-callout a:hover {
+.prose a:hover, .educational-callout a:hover {
   color: var(--brand-warm-dark);
   text-decoration: none;
+}
+
+.data-table a {
+  color: var(--brand-terracotta);
+  text-decoration: none;
+  font-weight: 600;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.data-table a:hover,
+.data-table a:focus-visible {
+  color: var(--brand-warm-dark);
+  text-decoration: underline;
 }
 
 .container {
@@ -1227,6 +1241,7 @@ body.menu-open {
 
 .text-right {
   text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .formula-box {
@@ -1349,41 +1364,167 @@ details.faq-item[open] .faq-answer {
 }
 
 /* Open Magazine-Style Data Table */
+.table-scroll-shell {
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+.table-scroll-shell .table-wrapper {
+  margin: 0;
+}
+
 .table-wrapper {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin: 1.5rem 0;
+}
+
+.table-wrapper:has(thead th:nth-child(4)) {
+  max-width: 100% !important;
 }
 
 .data-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 0.938rem;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
 }
 
-.data-table th {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.data-table caption {
+  font-size: 0.875rem;
   color: var(--text-muted);
-  font-weight: 700;
-  padding: 0.75rem 1rem;
-  border-bottom: 2px solid var(--border-medium);
+  margin-bottom: 0.5rem;
+  text-align: left;
+  caption-side: top;
 }
 
-.data-table td {
-  padding: 0.875rem 1rem;
+.data-table thead th {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  background-color: var(--bg-section-alt);
+  font-weight: 700;
+  padding: 0.75rem 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 2px solid var(--border-medium);
+  white-space: nowrap;
+}
+
+.data-table tbody th {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--text-ink);
+  padding: 0.78rem 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+}
+
+.data-table tbody td {
+  padding: 0.78rem 0.9rem;
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-secondary);
+  font-size: 0.95rem;
 }
 
-.data-table tr:hover td {
+.data-table tbody tr:nth-child(odd) > * {
+  background-color: var(--bg-card);
+}
+
+.data-table tbody tr:nth-child(even) > * {
   background-color: var(--bg-section-alt);
+}
+
+.data-table tbody tr:hover > * {
+  background-color: #EFECE4;
 }
 
 .data-table td strong {
   color: var(--text-ink);
+}
+
+.data-table th.text-right,
+.data-table td.text-right {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep Source column unwrapped on 6-column density tables */
+.data-table:has(thead th:nth-child(6)) tbody td:last-child {
+  white-space: nowrap;
+}
+
+@media (min-width: 820px) {
+  .table-wrapper {
+    overflow-x: visible;
+  }
+
+  .data-table:has(tbody tr:nth-child(10)) thead th {
+    position: sticky;
+    top: var(--site-header-h, 77px);
+    z-index: 10;
+    background-color: var(--bg-section-alt);
+    box-shadow: 0 2px 0 var(--border-medium);
+  }
+}
+
+@media (max-width: 819px) {
+  .table-scroll-shell::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 28px;
+    pointer-events: none;
+    background: linear-gradient(to right, rgba(250, 248, 245, 0), rgba(28, 25, 23, 0.10));
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 4;
+  }
+
+  .table-scroll-shell.has-scroll-right::after {
+    opacity: 1;
+  }
+
+  .data-table:has(thead th:nth-child(4)) thead th:first-child,
+  .data-table:has(thead th:nth-child(4)) tbody th:first-child,
+  .data-table:has(thead th:nth-child(4)) tbody td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    min-width: 120px;
+    max-width: 158px;
+    white-space: normal;
+    box-shadow: 2px 0 6px -2px rgba(28, 25, 23, 0.12);
+  }
+
+  .data-table:has(thead th:nth-child(4)) thead th:first-child {
+    z-index: 3;
+    background-color: var(--bg-section-alt);
+  }
+
+  .data-table:has(thead th:nth-child(4)) tbody tr:nth-child(odd) > *:first-child {
+    background-color: var(--bg-card);
+  }
+
+  .data-table:has(thead th:nth-child(4)) tbody tr:nth-child(even) > *:first-child {
+    background-color: var(--bg-section-alt);
+  }
+
+  .data-table:has(thead th:nth-child(4)) tbody tr:hover > *:first-child {
+    background-color: #EFECE4;
+  }
+
+  .data-table:has(thead th:nth-child(6)) tbody td:nth-child(5) {
+    min-width: 175px;
+  }
 }
 
 /* Clean Editorial Ingredient Grid */
@@ -2040,6 +2181,14 @@ details.faq-item[open] .faq-answer {
     margin: 0 !important;
   }
 
+  .table-scroll-shell::after {
+    display: none !important;
+  }
+
+  .table-scroll-shell {
+    margin: 0.4rem 0 !important;
+  }
+
   .table-wrapper {
     overflow: visible !important;
     box-shadow: none !important;
@@ -2061,19 +2210,36 @@ details.faq-item[open] .faq-answer {
     page-break-inside: avoid;
   }
 
+  .data-table thead th,
+  .data-table tbody th,
+  .data-table tbody td,
   .data-table th,
   .data-table td {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    box-shadow: none !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    white-space: normal !important;
     padding: 4.5px 6px !important;
     border: 1px solid #B0B0B0 !important;
     color: #000000 !important;
     background: transparent !important;
+    font-size: 9pt !important;
   }
 
+  .data-table thead th,
   .data-table th {
     font-weight: 700;
     background-color: #F5F5F4 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+
+  .data-table tbody th {
+    font-weight: 600 !important;
+    background-color: transparent !important;
   }
 
   /* Distribute column widths: 28% for ingredient description, ~12% each for 6 numbers */

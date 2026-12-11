@@ -7,7 +7,53 @@ import { CUP_STANDARDS } from './data/cupStandards.ts';
 const VALID_INGREDIENT_IDS = new Set(INGREDIENTS.map(i => i.id));
 const VALID_CUP_STANDARD_IDS = new Set(Object.keys(CUP_STANDARDS));
 
+function syncStickyHeaderHeight() {
+  const header = document.querySelector<HTMLElement>('.site-header');
+  if (header) {
+    document.documentElement.style.setProperty('--site-header-h', `${header.offsetHeight}px`);
+  }
+}
+
+function initResponsiveTables() {
+  const wrappers = document.querySelectorAll<HTMLElement>('.table-wrapper');
+  wrappers.forEach((wrapper) => {
+    if (wrapper.closest('#calculator-app') || wrapper.parentElement?.classList.contains('table-scroll-shell')) {
+      return;
+    }
+
+    const shell = document.createElement('div');
+    shell.className = 'table-scroll-shell';
+    const inlineMaxW = wrapper.style.maxWidth;
+    const inlineMargin = wrapper.style.margin;
+    if (inlineMaxW) {
+      shell.style.maxWidth = inlineMaxW;
+    }
+    if (inlineMargin) {
+      shell.style.margin = inlineMargin;
+    }
+    wrapper.parentNode?.insertBefore(shell, wrapper);
+    shell.appendChild(wrapper);
+
+    const updateFade = () => {
+      const canScrollRight = wrapper.scrollWidth - wrapper.clientWidth - wrapper.scrollLeft > 4;
+      shell.classList.toggle('has-scroll-right', canScrollRight);
+    };
+
+    wrapper.addEventListener('scroll', updateFade, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateFade).observe(wrapper);
+    } else {
+      window.addEventListener('resize', updateFade, { passive: true });
+    }
+    updateFade();
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  syncStickyHeaderHeight();
+  window.addEventListener('resize', syncStickyHeaderHeight, { passive: true });
+  initResponsiveTables();
+
   // Initialize mobile navigation drawer & menu toggle
   initNavigation();
 
