@@ -22,6 +22,54 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Initialize embed code format switch & one-click copy (/conversion-chart/)
+  const embedTextarea = document.getElementById('embed-chart-code') as HTMLTextAreaElement | null;
+  if (embedTextarea) {
+    const EMBED_SNIPPETS: Record<'svg' | 'png', string> = {
+      svg: '<a href="https://thegramstocups.com/conversion-chart/"><img src="https://thegramstocups.com/images/diagrams/grams-to-cups-embed-chart.svg" alt="Grams to cups conversion chart for 14 baking staples" width="760" height="466" loading="lazy" style="max-width:100%;height:auto;"></a><br>Chart by <a href="https://thegramstocups.com/">TheGramstoCups</a> - free grams-to-cups converter for 64 ingredients',
+      png: '<a href="https://thegramstocups.com/conversion-chart/"><img src="https://thegramstocups.com/images/grams-to-cups-chart-pinterest.png" alt="Grams to cups conversion chart for 14 baking staples" width="500" height="750" loading="lazy" style="max-width:100%;height:auto;"></a><br>Chart by <a href="https://thegramstocups.com/">TheGramstoCups</a> - free grams-to-cups converter for 64 ingredients'
+    };
+
+    const formatButtons = document.querySelectorAll<HTMLButtonElement>('.embed-format-btn');
+    formatButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const format = btn.getAttribute('data-embed-format') === 'png' ? 'png' : 'svg';
+        embedTextarea.value = EMBED_SNIPPETS[format];
+        formatButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      });
+    });
+
+    const copyBtn = document.getElementById('btn-copy-embed') as HTMLButtonElement | null;
+    const copyBtnText = document.getElementById('btn-copy-embed-text');
+    let resetCopyTimer: number | undefined;
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(embedTextarea.value);
+          } else {
+            embedTextarea.select();
+            document.execCommand('copy');
+          }
+          if (copyBtnText) copyBtnText.textContent = 'Copied!';
+          copyBtn.classList.add('is-copied');
+          window.clearTimeout(resetCopyTimer);
+          resetCopyTimer = window.setTimeout(() => {
+            if (copyBtnText) copyBtnText.textContent = 'Copy code';
+            copyBtn.classList.remove('is-copied');
+          }, 2000);
+        } catch {
+          embedTextarea.select();
+        }
+      });
+    }
+  }
+
   // If calculator container exists on current page, initialize calculator
   const calcContainer = document.getElementById('calculator-app');
   if (calcContainer) {

@@ -270,13 +270,20 @@
       </p>
     </section>
 
-    <!-- Print Action Bar -->
+    <!-- Print & PDF Action Bar -->
     <div class="print-action-bar">
-      <button type="button" class="btn-print-chart" id="btn-print-chart" aria-label="Print conversion chart">
-        Print chart
-      </button>
+      <div class="print-action-buttons">
+        <button type="button" class="btn-print-chart" id="btn-print-chart" aria-label="Print conversion chart">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span>Print chart</span>
+        </button>
+        <a href="/images/grams-to-cups-chart-printable.pdf" download="grams-to-cups-chart-printable.pdf" class="btn-download-pdf">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Download 1-page PDF</span>
+        </a>
+      </div>
       <p class="print-help-text">
-        Print straight from your browser for the fridge or pantry door, or pick Save as PDF in the print dialog.
+        Print straight from your browser for a pantry door, or download the ready-to-print 1-page landscape PDF.
       </p>
       <noscript>
         <p class="print-help-text">Press Ctrl+P (Windows) or Cmd+P (Mac) to print or save a PDF copy.</p>
@@ -459,21 +466,46 @@
         <div class="prose prose-narrow">
           <h2 class="section-title">Use this chart on your site</h2>
           <p>
-            Food bloggers: you're welcome to embed the chart below in a post or resource page. Copy the code, paste it into your HTML, and the chart appears with a credit link back here. Please keep the credit line so the chart stays free and maintained.
+            Writing a baking post, student guide, or kitchen resource page? You can embed this cheat sheet directly on your site. Copy the HTML snippet below and keep the credit link intact so the reference stays free.
           </p>
         </div>
 
         <div class="embed-chart-card">
-          <div class="embed-chart-layout">
-            <img src="/images/grams-to-cups-chart-pinterest.png" alt="Grams to cups conversion chart: 100g of flour, sugar, butter and 11 other staples in US cups, plus 1-cup weights from 89g oats to 340g molasses" width="500" height="750" loading="lazy" decoding="async" class="embed-preview-img" />
-            <div class="embed-chart-controls">
-              <p class="embed-actions-row">
-                <a href="/images/grams-to-cups-chart-printable.pdf" download="grams-to-cups-chart-printable.pdf">Download the printable PDF chart</a> &middot; <a href="https://thegramstocups.com/">64-ingredient grams-to-cups converter</a>
-              </p>
-              <div>
-                <label for="embed-chart-code" class="embed-code-label">Copy HTML embed code (click to select all)</label>
-                <textarea id="embed-chart-code" class="embed-code-textarea" readonly rows="4" cols="70" onclick="this.select()">&lt;a href="https://thegramstocups.com/conversion-chart/"&gt;&lt;img src="https://thegramstocups.com/images/grams-to-cups-chart-pinterest.png" alt="Grams to cups conversion chart for 14 baking staples" width="500" loading="lazy"&gt;&lt;/a&gt;&lt;br&gt;Chart by &lt;a href="https://thegramstocups.com/"&gt;TheGramstoCups&lt;/a&gt; - free grams-to-cups converter for 64 ingredients</textarea>
+          <div class="embed-preview-stage">
+            <img
+              src="/images/diagrams/grams-to-cups-embed-chart.svg"
+              data-pin-media="https://thegramstocups.com/images/grams-to-cups-chart-pinterest.png"
+              alt="Grams to cups conversion chart: 100g of flour, sugar, butter and 11 other staples in US cups, plus 1-cup weights from 89g oats to 340g molasses"
+              width="800"
+              height="490"
+              loading="lazy"
+              decoding="async"
+              class="embed-preview-img"
+            />
+          </div>
+
+          <div class="embed-toolbar">
+            <div class="embed-toolbar-header">
+              <label for="embed-chart-code" class="embed-code-label">HTML embed code</label>
+              <div class="embed-toolbar-actions">
+                <div class="embed-format-switch" role="group" aria-label="Embed image format">
+                  <button type="button" class="embed-format-btn is-active" data-embed-format="svg" aria-pressed="true">SVG (Crisp)</button>
+                  <button type="button" class="embed-format-btn" data-embed-format="png" aria-pressed="false">PNG</button>
+                </div>
+                <button type="button" class="btn-copy-embed" id="btn-copy-embed">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span id="btn-copy-embed-text">Copy code</span>
+                </button>
               </div>
+            </div>
+
+            <textarea id="embed-chart-code" class="embed-code-textarea" readonly rows="4" cols="70" onclick="this.select()">&lt;a href="https://thegramstocups.com/conversion-chart/"&gt;&lt;img src="https://thegramstocups.com/images/diagrams/grams-to-cups-embed-chart.svg" alt="Grams to cups conversion chart for 14 baking staples" width="760" height="466" loading="lazy" style="max-width:100%;height:auto;"&gt;&lt;/a&gt;&lt;br&gt;Chart by &lt;a href="https://thegramstocups.com/"&gt;TheGramstoCups&lt;/a&gt; - free grams-to-cups converter for 64 ingredients</textarea>
+
+            <div class="embed-toolbar-footer">
+              <span class="embed-helper-note">Works in WordPress, Ghost, Squarespace, and static HTML blocks.</span>
+              <span class="embed-quick-links">
+                <a href="/images/grams-to-cups-chart-printable.pdf" download="grams-to-cups-chart-printable.pdf">Download printable PDF</a> &middot; <a href="https://thegramstocups.com/">64-ingredient converter</a>
+              </span>
             </div>
           </div>
         </div>
