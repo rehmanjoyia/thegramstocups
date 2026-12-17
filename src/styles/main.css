@@ -2338,6 +2338,49 @@ details.faq-item[open] .faq-answer {
   color: #FFFFFF;
 }
 
+.footer-social {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 1rem;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #44403C;
+  background-color: #292524;
+  color: #D6D3D1;
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.footer-social-link svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.footer-social-link:hover {
+  color: #FAF8F5;
+  border-color: #EA580C;
+  background-color: rgba(194, 65, 12, 0.22);
+  transform: translateY(-1px);
+}
+
+.footer-social-link:focus-visible {
+  outline: 2px solid #FDBA74;
+  outline-offset: 2px;
+  color: #FAF8F5;
+  border-color: #EA580C;
+}
+
 .footer-bottom {
   border-top: 1px solid #292524;
   padding-top: 1rem;

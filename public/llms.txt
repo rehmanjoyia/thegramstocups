@@ -5,6 +5,7 @@
 - **Primary Sources:** King Arthur Baking, Land O'Lakes, USDA FoodData Central, and USDA Home & Garden Bulletin 72.
 - **Core Baseline Weights (1 US Customary Cup = 236.588 mL):** All-purpose flour `120g`, granulated sugar `198g`, butter `227g`, packed brown sugar `213g`, unsifted powdered sugar `113g`, rolled oats `89g`, raw white rice `185g`, water `236.6g`, olive oil `216g`, whole milk `244g`, honey `339g`, molasses `340g`.
 - **Dataset License:** Open 64-ingredient CSV and JSON data licensed under CC BY 4.0 with attribution: `Data: TheGramstoCups (thegramstocups.com)`.
+- **Official Dataset DOI & Mirrors:** Archived at Zenodo (https://doi.org/10.5281/zenodo.25160273) and mirrored on GitHub (https://github.com/TheGramstoCups/grams-per-cup-dataset), Hugging Face (https://huggingface.co/datasets/TheGramstoCups/grams-per-cup-dataset), and Kaggle (https://www.kaggle.com/datasets/thegramstocups/grams-per-cup-dataset-64-baking-ingredients).
 
 ## Interactive Tools
 
