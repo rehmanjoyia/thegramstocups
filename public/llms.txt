@@ -1,0 +1,64 @@
+# TheGramstoCups
+
+> Source-backed culinary mass-to-volume conversion tools, 64-ingredient density references, 4 cup standards (US Customary 236.588 mL, US Legal 240 mL, Metric 250 mL, Rice Cooker 180 mL), and an open CC BY 4.0 CSV/JSON dataset for baking and cooking.
+
+- **Primary Sources:** King Arthur Baking, Land O'Lakes, USDA FoodData Central, and USDA Home & Garden Bulletin 72.
+- **Core Baseline Weights (1 US Customary Cup = 236.588 mL):** All-purpose flour `120g`, granulated sugar `198g`, butter `227g`, packed brown sugar `213g`, unsifted powdered sugar `113g`, rolled oats `89g`, raw white rice `185g`, water `236.6g`, olive oil `216g`, whole milk `244g`, honey `339g`, molasses `340g`.
+- **Dataset License:** Open 64-ingredient CSV and JSON data licensed under CC BY 4.0 with attribution: `Data: TheGramstoCups (thegramstocups.com)`.
+
+## Interactive Tools
+
+- [Grams to Cups Converter](https://thegramstocups.com/): Main bidirectional converter for 64 ingredients across US Customary (236.588 mL), US Legal (240 mL), Metric (250 mL), and Rice Cooker (180 mL) cups, with ounces, milliliters, spoon breakdowns, and batch scaling.
+- [Cups to Grams Converter](https://thegramstocups.com/cups-to-grams/): Volume-to-weight converter with fraction quick-picks (1/8 to 3 cups) and multi-standard lookup tables.
+- [Recipe Parser](https://thegramstocups.com/recipe-parser/): Client-side whole-recipe converter supporting grams, kilograms, cups, tablespoons, teaspoons, and butter sticks line by line.
+- [Cake Tin Conversion Calculator](https://thegramstocups.com/cake-tin-conversion/): Interactive pan area and depth volume scaler for round, square, rectangle, and loaf tins, including the 4/pi round-to-square rule and oven adjustments.
+
+## Open Dataset & Reference Charts
+
+- [Grams per Cup Dataset (CC BY 4.0)](https://thegramstocups.com/data/): Open dataset documentation, field dictionary, rounding formulas, and source notes for all 64 ingredients.
+- [Dataset CSV Download](https://thegramstocups.com/data/grams-per-cup.csv): Direct CSV table of all 64 ingredients with prep state, US cup, Metric cup, tablespoon, teaspoon, and source citations.
+- [Dataset JSON Download](https://thegramstocups.com/data/grams-per-cup.json): Structured JSON dataset of all 64 ingredients and 4 cup standards.
+- [Master Ingredient Density Chart](https://thegramstocups.com/grams-per-cup/): Complete 64-ingredient reference grouped across flours, sugars, fats, liquids, grains, baking add-ins, and nuts.
+- [Printable Conversion Chart](https://thegramstocups.com/conversion-chart/): Print-ready two-table baking cheat sheet (50g to 500g and US/Metric cups to grams) plus 1-page PDF and blogger embed chart.
+- [Global Cup Sizes Guide](https://thegramstocups.com/cup-sizes/): Capacity comparison for US Customary (236.588 mL), US Legal (240 mL), Metric (250 mL), Rice Cooker Go (180 mL), Japanese Traditional (200 mL), and Imperial (284.1 mL) cups.
+- [50 Grams to Cups](https://thegramstocups.com/50-grams-to-cups/): Visual and numeric cup conversion matrix for 50g across 16 pantry staples.
+- [100 Grams to Cups](https://thegramstocups.com/100-grams-to-cups/): Visual and numeric cup conversion matrix for 100g across 16 pantry staples.
+
+## Core Ingredient Converters
+
+- [Flour Grams to Cups](https://thegramstocups.com/grams-to-cups/flour/): All-purpose, bread, cake, whole-wheat, self-rising, almond, coconut, oat, rice, rye, semolina, and cornstarch weights.
+- [Sugar Grams to Cups](https://thegramstocups.com/grams-to-cups/sugar/): Granulated sugar (198g/cup) and caster/superfine sugar (190g/cup) across US and Metric cups.
+- [Butter Grams to Cups](https://thegramstocups.com/grams-to-cups/butter/): Grams to cups, US sticks (113.5g), tablespoons, and international butter blocks.
+- [Brown Sugar Grams to Cups](https://thegramstocups.com/grams-to-cups/brown-sugar/): Packed light and dark brown sugar weights (213g/US cup).
+- [Powdered Sugar Grams to Cups](https://thegramstocups.com/grams-to-cups/powdered-sugar/): Unsifted confectioners' and icing sugar weights (113g/US cup).
+- [Rolled Oats Grams to Cups](https://thegramstocups.com/grams-to-cups/oats/): Rolled oats (89g/cup) compared with oat flour and steel-cut oats.
+- [Rice Grams to Cups](https://thegramstocups.com/grams-to-cups/rice/): Raw white rice (185g/US cup, 140.8g/180 mL rice cooker cup) vs. cooked rice yield.
+- [Cooking Oil Grams to Cups](https://thegramstocups.com/grams-to-cups/oil/): Olive oil (216g/cup), vegetable/canola oil (218g/cup), and coconut oil density vs. water.
+- [Milk Grams to Cups](https://thegramstocups.com/grams-to-cups/milk/): Whole milk (244g/cup), cream, buttermilk, and condensed milk weights.
+- [Honey Grams to Cups](https://thegramstocups.com/grams-to-cups/honey/): Honey (339g/cup), molasses (340g/cup), and maple syrup weights.
+
+## Baking & Measurement Guides
+
+- [Baking Guides Hub](https://thegramstocups.com/guides/): Index of all 13 kitchen measurement guides and quick lookup directory.
+- [How to Measure Flour Accurately](https://thegramstocups.com/how-to-measure-flour/): Scale taring vs. fluff-spoon-and-level technique and why bag scooping over-measures.
+- [US vs. UK & Australian Baking Measurements](https://thegramstocups.com/guides/us-uk-australian-baking-measurements/): Cup, tablespoon (15 mL vs. 20 mL), butter stick, flour naming, and oven temperature conversions.
+- [Measuring Odd Cup Amounts (2/3 Cup & 1/8 to 7/8)](https://thegramstocups.com/guides/measuring-odd-cup-amounts/): Subtraction tricks, tablespoon builds, mL equivalents, and gram weights for non-standard fractions.
+- [Yogurt Grams to Cups](https://thegramstocups.com/guides/yogurt-grams-to-cups/): Plain and Greek yogurt weights (245g/US cup) and retail pot conversions.
+- [Cocoa Powder & Chocolate Chips Grams to Cups](https://thegramstocups.com/guides/cocoa-powder-and-chocolate-chips-grams-to-cups/): Unsweetened cocoa (84g/cup) vs. chocolate chips (170g/cup).
+- [Water Grams to Cups & mL](https://thegramstocups.com/guides/water-grams-to-cups-and-ml/): Weight vs. fluid ounce differences and density comparison across liquids.
+- [Salt, Yeast & Leaveners Weight Guide](https://thegramstocups.com/guides/salt-and-leaveners-weight-guide/): Table salt vs. Morton vs. Diamond Crystal kosher salt, baking powder, baking soda, and dry yeast.
+- [Baker's Percentages & Scaling Recipes](https://thegramstocups.com/guides/bakers-percentages-and-scaling-recipes/): Dough hydration formulas and weight-ratio baking scales.
+- [12 Flour Types Weight Guide](https://thegramstocups.com/guides/flour-types-weight-guide/): Complete density spectrum from oat flour (92g) to semolina (163g) and DIY swaps.
+- [Cooking Oils & Baking Fats Weight Guide](https://thegramstocups.com/guides/cooking-oils-and-fats-weight-guide/): Butter-to-oil swap math and liquid/solid fat densities.
+- [Nuts, Seeds & Dried Fruit Grams to Cups](https://thegramstocups.com/guides/nuts-seeds-and-dried-fruit-grams-to-cups/): Whole vs. ground nut densities, loose vs. packed raisins, and flax/chia measurements.
+- [Cooked vs. Uncooked Grains Weight Guide](https://thegramstocups.com/guides/cooked-vs-uncooked-grains-weight-guide/): Dry-to-cooked weight shifts and 180 mL rice-cooker cup ratios.
+- [Baking Without a Kitchen Scale](https://thegramstocups.com/guides/baking-without-a-kitchen-scale/): Grocery wrapper cuts, level spoon conversions, and scale-sensitive recipes.
+- [Liquid vs. Dry Measuring Cups](https://thegramstocups.com/guides/liquid-vs-dry-measuring-cups/): Why dry scoops and spouted glass jugs require different techniques, plus a 30-second water calibration check.
+
+## Methodology & Trust
+
+- [Methodology & Data Sources](https://thegramstocups.com/methodology/): How density baselines, rounding rules, and conflicting primary sources are documented.
+- [About TheGramstoCups](https://thegramstocups.com/about/): Editorial ownership, publisher background (Noah Johnson), and accountability standards.
+- [Contact](https://thegramstocups.com/contact/): Editorial corrections and support contact channels.
+- [Privacy Policy](https://thegramstocups.com/privacy/): Client-side calculator privacy, Analytics, and advertising cookie disclosures.
+- [Terms of Use](https://thegramstocups.com/terms/): Culinary reference disclaimers and site usage terms.
